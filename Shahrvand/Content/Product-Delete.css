@@ -1,0 +1,112 @@
+﻿.delete-container {
+    max-width: 600px;
+    margin: 80px auto;
+    padding: 40px;
+    background-color: #1c1c1c;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.25);
+    color: #f5f5f5;
+    font-family: "Segoe UI", sans-serif;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+    .delete-container:hover {
+        box-shadow: 0 0 40px rgba(255, 50, 50, 0.4);
+    }
+
+    .delete-container h2 {
+        color: #ff4b4b;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+.delete-warning {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    color: #ddd;
+}
+
+.delete-details {
+    background: #2a2a2a;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: left;
+    margin-bottom: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+    .delete-details p {
+        margin: 10px 0;
+        font-size: 0.95rem;
+    }
+
+.available {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.unavailable {
+    color: #ff4b4b;
+    font-weight: bold;
+}
+
+.delete-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-delete,
+.btn-cancel {
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-weight: bold;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-delete {
+    background-color: #ff4b4b;
+    color: white;
+}
+
+    .btn-delete:hover {
+        background-color: #ff1a1a;
+        box-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+    }
+
+.btn-cancel {
+    background-color: #555;
+    color: white;
+}
+
+    .btn-cancel:hover {
+        background-color: #777;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+/* دکمه بازگشت */
+.back-container {
+    text-align: left;
+    margin: 30px 0 20px 0;
+    direction: rtl;
+}
+
+.btn-back {
+    background: #404040;
+    padding: 7px 18px;
+    border-radius: 6px;
+    color: #fff !important;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.25s ease;
+    opacity: 0.9;
+}
+
+    .btn-back:hover {
+        opacity: 1;
+        background: #4c4c4c;
+    }

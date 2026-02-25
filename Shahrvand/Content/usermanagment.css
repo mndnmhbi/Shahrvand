@@ -1,0 +1,124 @@
+﻿.user-management-container {
+    padding: 40px;
+    color: #f1f1f1;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+    .header h2 {
+        font-size: 28px;
+        letter-spacing: 1px;
+        color:black;
+    }
+
+.btn-add-user {
+    background: linear-gradient(135deg, #ff0055, #ff3366);
+    padding: 10px 18px;
+    border-radius: 8px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+    .btn-add-user:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 12px rgba(255, 0, 85, 0.6);
+    }
+
+.user-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.user-card {
+    background: #141414;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    transition: 0.3s;
+}
+
+    .user-card:hover {
+        transform: translateY(-6px);
+    }
+
+.user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .user-info h3 {
+        font-size: 20px;
+        margin: 0;
+    }
+
+.role {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+    .role.admin {
+        background: #ff0055;
+        color: #fff;
+    }
+
+    .role.user {
+        background: #555;
+        color: #ddd;
+    }
+
+.user-details {
+    margin: 15px 0;
+    font-size: 14px;
+    color: #bbb;
+}
+
+    .user-details p {
+        margin: 6px 0;
+    }
+
+.user-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.btn-role {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    background: #333;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+    .btn-role:hover {
+        background: #555;
+    }
+
+.btn-delete {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    background: #ff0033;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+    .btn-delete:hover {
+        background: #cc0029;
+    }

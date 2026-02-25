@@ -1,0 +1,51 @@
+﻿@model Shahrvand.Models.Favorite
+
+@{
+    ViewBag.Title = "حذف از علاقه‌مندی‌ها";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+
+@section styles{
+    <link href="~/Content/DeleteFavorite.css" rel="stylesheet" />
+}
+
+<section class="delete-fav-section">
+    <div class="delete-fav-card">
+
+        <h2>🗑 حذف از علاقه‌مندی‌ها</h2>
+        <p class="delete-warning">
+            مطمئنی می‌خوای این محصول رو از لیست علاقه‌مندی‌هات حذف کنی؟
+        </p>
+
+        <div class="product-preview">
+            <div class="thumb">
+                @if (Model.Prodoct.ImageURL == null)
+                {
+                    <img src="~/Content/images/Notfound.jpeg" alt="@Model.Prodoct.Name" />
+                }
+                else
+                {
+                    <img src="@Url.Content(Model.Prodoct.ImageURL)" alt="@Model.Prodoct.Name" />
+                }
+            </div>
+
+            <div class="info">
+                <h3>@Model.Prodoct.Name</h3>
+                <p class="producer">@Model.Prodoct.Producer</p>
+                <span class="price">@Model.Prodoct.OrginalPrice تومان</span>
+            </div>
+        </div>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="actions">
+                <input type="submit" value="حذف کن" class="btn-delete" />
+                <a href="@Url.Action("FavoriteList", "Products")" class="btn-cancel">
+                    انصراف
+                </a>
+            </div>
+        }
+    </div>
+</section>

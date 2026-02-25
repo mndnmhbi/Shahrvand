@@ -1,0 +1,112 @@
+﻿@model Shahrvand.Models.User
+
+@{
+    ViewBag.Title = "Delete User";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+
+<style>
+    .delete-wrapper {
+        max-width: 600px;
+        margin: 60px auto;
+        background: #121212;
+        border-radius: 14px;
+        padding: 35px;
+        box-shadow: 0 0 40px rgba(255, 0, 0, 0.15);
+        color: #eee;
+    }
+
+        .delete-wrapper h2 {
+            color: #ff4d4d;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+    .warning-text {
+        text-align: center;
+        color: #bbb;
+        margin-bottom: 30px;
+        font-size: 14px;
+    }
+
+    .user-info {
+        background: #1e1e1e;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+    }
+
+        .user-info div {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .user-info span {
+            color: #ff4d4d;
+            font-weight: 600;
+        }
+
+    .btn-group {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .btn-delete {
+        background: #ff4d4d;
+        border: none;
+        padding: 10px 30px;
+        border-radius: 8px;
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .btn-delete:hover {
+            background: #e63939;
+        }
+
+    .btn-cancel {
+        background: #2b2b2b;
+        padding: 10px 30px;
+        border-radius: 8px;
+        color: #ddd;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+        .btn-cancel:hover {
+            background: #3a3a3a;
+        }
+</style>
+
+<div class="delete-wrapper">
+    <h2>⚠️ Delete User</h2>
+    <p class="warning-text">
+        This action is irreversible. Please confirm before deleting this user.
+    </p>
+
+    <div class="user-info">
+        <div>👤 Username: <span>@Model.UserName</span></div>
+        <div>📧 Email: <span>@Model.Email</span></div>
+        <div>📱 Phone: <span>@Model.Phone</span></div>
+        <div>🛡 Role: <span>@Model.Role.RoleName</span></div>
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.UserID)
+
+        <div class="btn-group">
+            <button type="submit" class="btn-delete">
+                Delete User
+            </button>
+
+            <a href="@Url.Action("UserManagement")" class="btn-cancel">
+                Cancel
+            </a>
+        </div>
+    }
+</div>

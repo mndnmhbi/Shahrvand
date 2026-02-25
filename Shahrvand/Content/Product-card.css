@@ -1,0 +1,197 @@
+﻿:root {
+    --green: #57b55a;
+    --red: #c52014;
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+.Pproduct-wrapper {
+    width: 100%;
+    padding: 40px 0;
+    border-radius: 10px;
+    margin-top: 40px;
+}
+
+.Pproduct-inner {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.Pproduct-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* کارت محصول */
+.Pproduct-card {
+    background: #fff;
+    width:250px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    transition: var(--transition);
+    text-align: center;
+    padding: 18px;
+}
+
+    .Pproduct-card:hover {
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+.Ccard-media img {
+    max-width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.Ttitle {
+    font-size: 16px;
+    color: #333;
+    margin: 6px 0;
+    font-weight: 600;
+}
+
+.Ddetails {
+    font-size: 13px;
+    color: #666;
+    height: 40px;
+    overflow: hidden;
+}
+
+.Pprice {
+    color: var(--red);
+    font-weight: 700;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.Pproduct-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.Qquantity-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.Qqty-btn {
+    background: #f0f0f0;
+    border: none;
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .Qqty-btn:hover {
+        background: #57b55a;
+        color: #fff;
+    }
+
+.Aadd-to-cart {
+    background: linear-gradient(135deg, #57b55a, #3e9144);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .Aadd-to-cart:hover {
+        background: linear-gradient(135deg, #3e9144, #57b55a);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(87, 181, 90, 0.3);
+    }
+
+    .Aadd-to-cart i {
+        font-size: 18px;
+    }
+
+/* دکمه ایجاد محصول */
+.create-container {
+    text-align: right;
+    margin: 25px 0 15px 0;
+    direction: rtl;
+}
+
+.btn-main {
+    background: linear-gradient(135deg, #e63946, #b92a36);
+    padding: 9px 22px;
+    border-radius: 8px;
+    color: #fff !important;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(233, 68, 80, 0.35);
+    transition: 0.25s ease;
+}
+
+    .btn-main:hover {
+        background: linear-gradient(135deg, #d5303c, #a7222e);
+        box-shadow: 0 6px 16px rgba(233, 68, 80, 0.45);
+        transform: translateY(-2px);
+    }
+
+/* ===== Section Styling ===== */
+
+.product-section {
+    margin-top: 50px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+    .section-header h2 {
+        font-size: 26px;
+        color: #c52014;
+        margin-bottom: 6px;
+    }
+
+    .section-header span {
+        font-size: 14px;
+        color: #777;
+    }
+
+/* Highlight Section */
+.product-section.highlight {
+    background: linear-gradient(180deg, #fff5f5, #ffffff);
+    padding: 30px 0;
+    border-top: 2px dashed #f1c1c1;
+    border-bottom: 2px dashed #f1c1c1;
+}
+
+/* Most Visited Card */
+.most-visited-card {
+    border: 2px solid #f3bcbc;
+    position: relative;
+}
+
+.badge-hot {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #c52014;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 6px;
+}

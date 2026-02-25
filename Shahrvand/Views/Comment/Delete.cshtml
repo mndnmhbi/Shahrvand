@@ -1,0 +1,54 @@
+﻿@model Shahrvand.Models.Comment
+
+@{
+    ViewBag.Title = "حذف نظر";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+
+@section styles{
+    <link href="~/Content/comment-delete.css" rel="stylesheet" />
+}
+
+<div class="delete-wrapper">
+
+    <div class="delete-card">
+
+        <h2 class="delete-title">حذف نظر</h2>
+        <p class="delete-warning">
+            آیا از حذف این نظر مطمئن هستید؟
+            این عملیات <strong>قابل بازگشت نیست</strong>.
+        </p>
+
+        <div class="comment-preview">
+            <span class="label">متن نظر:</span>
+            <p class="comment-text">@Model.Text</p>
+
+            <span class="label">وضعیت:</span>
+            @if (Model.IsAccepted)
+            {
+                <span class="status accepted">تأیید شده</span>
+            }
+            else
+            {
+                <span class="status pending">در انتظار تأیید</span>
+            }
+        </div>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="delete-actions">
+                <button type="submit" class="btn-delete">
+                    حذف نظر
+                </button>
+
+                <a href="@Url.Action("CommentManagement", "Comment")"
+                   class="btn-cancel">
+                    انصراف
+                </a>
+            </div>
+        }
+    </div>
+
+</div>

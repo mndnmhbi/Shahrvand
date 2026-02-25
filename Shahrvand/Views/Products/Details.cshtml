@@ -1,0 +1,228 @@
+﻿@model Shahrvand.Models.Prodoct
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+
+@section styles{
+    <link href="~/Content/commentsection.css" rel="stylesheet" />
+}
+
+<div class="product-detail-wrapper">
+    <div class="product-detail-card">
+
+        <!-- بخش تصویر -->
+        <div class="pd-image-section">
+            @if (Model.ImageURL == null)
+            {
+                <img src="~/Content/images/Notfound.jpeg" alt="@Model.Name" class="pd-main-image" />
+            }
+            else
+            {
+                <img src="@Url.Content(Model.ImageURL)" alt="@Model.Name" class="pd-main-image" />
+            }
+        </div>
+
+        <!-- بخش اطلاعات -->
+        <div class="pd-info-section">
+
+            <h2 class="pd-name">@Model.Name</h2>
+
+            <div class="wishlist" data-product-id="@Model.ID">
+                <!-- Favorite Star -->
+                <a href="@Url.Action("AddToFavorite", "Products", new { id = Model.ID })"
+                   class="favorite-star"
+                   title="افزودن به علاقه‌مندی">
+
+                    @if (ViewBag.IsFavorite == "yes")
+                    {
+                        <i class="fa-solid fa-star"></i>
+                    }
+                    else
+                    {
+                        <i class="fa-regular fa-star"></i>
+                    }
+                </a>
+
+                <!-- Like -->
+                <i class="fa-regular fa-heart" id="heartIcon" aria-label="like"></i>
+                <span id="wishCount">@Model.LikeCount</span>
+
+                <!-- Visitors -->
+                <span class="pd-visitors" title="تعداد بازدید">
+                    <i class="fa-regular fa-eye"></i>
+                    @Model.Visitors
+                </span>
+
+            </div>
+
+            <p class="pd-producer">تولیدکننده: <span>@Model.Producer</span></p>
+            <p class="pd-category">دسته‌بندی: <span>@Model.Category.Name</span></p>
+
+            <div class="pd-price-box">
+                <span class="pd-old-price">@Model.OrginalPrice تومان</span>
+                <span class="pd-new-price">@Model.DiscountPrice تومان</span>
+            </div>
+
+            <p class="pd-status">
+                وضعیت:
+                @if (Model.IsAvailable)
+                {
+                    <span class="available">موجود</span>
+                }
+                else
+                {
+                    <span class="not-available">ناموجود</span>
+                }
+            </p>
+
+            <p class="pd-desc">@Model.Description</p>
+
+            <div class="pd-actions">
+                <button class="pd-addcart-btn">
+                    <i class="fa fa-shopping-cart"></i> افزودن به سبد خرید
+                </button>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a href="@Url.Action("Edit", new { id = Model.ID })" class="pd-edit-link">ویرایش محصول</a>
+                }
+                <a href="@Url.Action("Index")" class="pd-back-link">بازگشت</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a href="@Url.Action("Delete", new { id = Model.ID })" class="pd-delete-btn">
+                        <i class="fa fa-trash"></i> حذف محصول
+                    </a>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="comments-box">
+
+    <h3 class="comments-title">نظرات کاربران</h3>
+
+    <div id="comments-list" class="comments-list">
+
+        @foreach (var CommentItem in Model.Comments.Where(c => User.IsInRole("Admin") || c.IsAccepted).OrderByDescending(p => p.ID))
+        {
+        <div class="comment-item">
+
+            <div class="comment-header">
+                <span class="comment-user">@CommentItem.Name</span>
+                <span class="comment-email">@CommentItem.Email</span>
+            </div>
+
+            <p class="comment-text">@CommentItem.Text</p>
+
+            @* دکمه‌ها فقط برای ادمین *@
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="comment-actions">
+
+                    @if (!CommentItem.IsAccepted)
+                    {
+                        <a href="@Url.Action("Accept", "Comment", new { id = CommentItem.ID })"
+                           class="comment-btn accept">
+                            تأیید
+                        </a>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Reject", "Comment", new { id = CommentItem.ID })"
+                           class="comment-btn reject">
+                            رد
+                        </a>
+                    }
+
+                </div>
+            }
+
+
+        </div>
+        }
+
+    </div>
+
+
+    <div class="add-comment-section">
+        <h4>ثبت نظر جدید</h4>
+
+        @using (Ajax.BeginForm("Details", "Products", new { id = Model.ID }, new AjaxOptions { UpdateTargetId = "comments-list", InsertionMode = InsertionMode.InsertBefore, OnSuccess = "clearCommentForm" }))
+        {
+            @Html.ValidationSummary(true, "", new { @class = "validation-summary" })
+            <div class="comment-input">
+                <label>نام کاربری (اختیاری):</label>
+                <input type="text" name="Name" placeholder="مثال: آرش" />
+            </div>
+
+            <div class="comment-input">
+                <label><span class="required">*</span>ایمیل:</label>
+                @Html.TextBox("Email", null, new { @class = "form-control" })
+                @Html.ValidationMessage("Email", "", new { @class = "text-danger" })
+            </div>
+
+            <div class="comment-input">
+                <label><span class="required">*</span>نظر شما:</label>
+                @Html.TextArea("Text", null, new { rows = 4 })
+                @Html.ValidationMessage("Text", "", new { @class = "text-danger" })
+            </div>
+
+            <button type="submit" class="submit-comment-btn">ثبت نظر</button>
+        }
+    </div>
+
+</div>
+<div class="back-container">
+    @Html.ActionLink("بازگشت", "Index", null, new { @class = "btn-back" })
+</div>
+
+@section Scripts {
+    @*<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+        <script src="~/Scripts/jquery-3.3.1.min.js"></script>
+        @Scripts.Render("~/bundles/jqueryval")*@
+    <script>
+        $(document).ready(function () {
+            const heart = $("#heartIcon");
+            const wishCount = $("#wishCount");
+
+            function setFilledIcon(filled) {
+                if (filled) {
+                    heart.removeClass("fa-regular").addClass("fa-solid");
+                } else {
+                    heart.removeClass("fa-solid").addClass("fa-regular");
+                }
+            }
+
+            heart.on("click", function () {
+                // افکت کوچک
+                heart.addClass("active");
+                setTimeout(() => heart.removeClass("active"), 200);
+
+                // آیکن رو پر کن
+                setFilledIcon(true);
+
+                $.ajax({
+                    url: '@Url.Action("Like", "Products", new { id = Model.ID })', // کنترلر درست
+                    type: 'POST',
+                    success: function (data) {
+                        if (data && data.likes !== undefined) {
+                            wishCount.text(data.likes);
+                        }
+                    },
+                    error: function () {
+                        // اگر خطا شد، آیکن رو برگردون
+                        setFilledIcon(false);
+                    }
+                });
+            });
+        });
+
+     //خالی کردن فرم کامنت
+    function clearCommentForm() {
+        $(".add-comment-section form")[0].reset();
+    }
+
+    </script>
+}

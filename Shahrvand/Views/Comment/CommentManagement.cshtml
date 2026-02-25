@@ -1,0 +1,82 @@
+﻿@model IEnumerable<Shahrvand.Models.Comment>
+
+@{
+    ViewBag.Title = "مدیریت نظرات";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+
+<link href="~/Content/CommentManagement.css" rel="stylesheet" />
+
+<div class="comment-management">
+
+    <h2 class="page-title">مدیریت نظرات کاربران</h2>
+
+    <table class="comment-table">
+        <thead>
+            <tr>
+                <th>کاربر</th>
+                <th>ایمیل</th>
+                <th>متن نظر</th>
+                <th>محصول</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td class="comment-text">@item.Text</td>
+                <td>@item.Prodoct.Name</td>
+
+                <!-- Status -->
+                <td class="status-cell">
+                    @if (item.IsAccepted)
+                    {
+                        <span class="status accepted">✔</span>
+                    }
+                    else
+                    {
+                        <span class="status rejected">✖</span>
+                    }
+                </td>
+
+                <!-- Actions -->
+                <td class="action-cell">
+
+                    @if (!item.IsAccepted)
+                    {
+                        <a href="@Url.Action("Accept1", "Comment", new { id = item.ID })"
+                           class="btn accept">
+                            تأیید
+                        </a>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Reject1", "Comment", new { id = item.ID })"
+                           class="btn reject">
+                            رد
+                        </a>
+                    }
+
+                    <a href="@Url.Action("CommentEdit", "Comment", new { id = item.ID })"
+                       class="btn edit">
+                        ویرایش
+                    </a>
+
+                    <a href="@Url.Action("Delete", "Comment", new { id = item.ID })"
+                       class="btn delete">
+                        حذف
+                    </a>
+
+                </td>
+
+            </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

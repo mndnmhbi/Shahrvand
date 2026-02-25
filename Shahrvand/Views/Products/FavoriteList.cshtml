@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Shahrvand.Models.Prodoct>
+
+@{
+    ViewBag.Title = "محصولات مورد علاقه";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+
+@section styles{
+
+    <link href="~/Content/FavList.css" rel="stylesheet" />
+}
+
+<section class="fav-section">
+    <h2 class="fav-title">❤️ لیست علاقه‌مندی‌های من</h2>
+
+    @if (!Model.Any())
+    {
+        <p class="fav-empty">هنوز محصولی به علاقه‌مندی‌ها اضافه نکردی.</p>
+    }
+    else
+    {
+        <div class="fav-list">
+            @foreach (var item in Model)
+            {
+                <div class="fav-card">
+                    <div class="fav-thumb">
+                        @if (item.ImageURL == null)
+                        {
+                            <img src="~/Content/images/Notfound.jpeg" alt="@item.Name" />
+                        }
+                        else
+                        {
+                            <img src="@Url.Content(item.ImageURL)" alt="@item.Name" />
+                        }
+                    </div>
+
+                    <div class="fav-info">
+                        <h3>@item.Name</h3>
+                        <p class="fav-producer">@item.Producer</p>
+                        <span class="fav-price">@item.OrginalPrice تومان</span>
+                    </div>
+
+                    <div class="fav-actions">
+                        <a href="/Products/Details/@item.ID" class="btn-view">مشاهده</a>
+                        <a href="~/Products/DeleteFromFavoriteList/@item.ID" class="btn-remove">حذف</a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</section>

@@ -1,0 +1,80 @@
+﻿.edit-comment-wrapper {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.edit-title {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.edit-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: #444;
+    }
+
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+}
+
+    .form-control:focus {
+        border-color: #ff4d6d;
+        outline: none;
+    }
+
+.textarea {
+    resize: vertical;
+}
+
+.checkbox-group {
+    margin-top: 10px;
+}
+
+    .checkbox-group input {
+        margin-left: 8px;
+    }
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.btn-save {
+    background: #ff4d6d;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+    .btn-save:hover {
+        background: #e63b5c;
+    }
+
+.btn-cancel {
+    text-decoration: none;
+    color: #555;
+    padding: 10px 18px;
+}

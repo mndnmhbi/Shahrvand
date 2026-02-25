@@ -1,0 +1,166 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+.main-header {
+    width: 100% !important;
+    height: 70px !important;
+    background-color: white !important;
+    margin: 0 auto !important;
+    display: block !important;
+    position: relative !important;
+    top: 0 !important;
+    font-family: "Rubik" !important;
+}
+
+.main-header img {
+    width: 100px !important;
+    height: auto !important;
+    position: absolute !important;
+    top: 5px !important;
+    right: 45px !important;
+}
+
+.login {
+    background-color: white !important;
+    width: 300px !important;
+    height: 40px !important;
+    font-size: 13px !important;
+    text-align: center !important;
+    position: absolute !important;
+    top: 10px !important;
+    left: 130px !important;
+    border: 1.5px solid rgba(169, 169, 169, 0.457) !important;
+    border-radius: 10px !important;
+}
+
+    .login.logout {
+        background-color: rgba(229, 9, 20, 0.75) !important;
+    }
+
+    .login:hover {
+        cursor: pointer !important;
+        font-size: 14px !important;
+    }
+
+.cart {
+    background-color: white !important;
+    width: 40px !important;
+    height: 40px !important;
+    position: absolute !important;
+    top: 10px !important;
+    left: 70px !important;
+    border: 1.5px solid rgba(169, 169, 169, 0.457) !important;
+    border-radius: 10px !important;
+    cursor: pointer !important;
+}
+
+    .cart i {
+        margin: 0 !important;
+        font-size: 18px !important;
+        color: green !important;
+    }
+
+.search-box {
+    display: flex !important;
+    align-items: center !important;
+    background: rgb(212, 212, 212) !important;
+    border-radius: 8px !important;
+    padding: 8px 0px 08px 12px !important;
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1) !important;
+    position: absolute !important;
+    top: 10px !important;
+    right: 200px !important;
+    width: 400px !important;
+}
+
+    .search-box input {
+        background: transparent !important;
+        border: none !important;
+        outline: none !important;
+        color: rgb(90, 89, 89) !important;
+        font-size: 14px !important;
+        padding: 5px !important;
+        width: 400px !important;
+        direction: rtl !important;
+    }
+
+    .search-box i {
+        color: red !important;
+        margin-right: 8px !important;
+        font-size: 18px !important;
+    }
+
+
+/* --- navigation --- */
+
+.header-navigation {
+    background-color: #fff !important;
+    width: 1250px !important;
+    height: 30px !important;
+    margin: 70px auto 0 auto !important;
+    position: relative !important;
+    z-index: 1000 !important;
+}
+
+.main-header-nav {
+    position: absolute !important;
+    right: 70px !important;
+    top: 3px !important;
+    display: block !important;
+}
+
+    .main-header-nav > ul {
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+    }
+
+        .main-header-nav > ul > li {
+            margin-right: 20px !important;
+            padding-left: 20px !important;
+            border-left: 1px solid #2e2d2d !important;
+            white-space: nowrap !important;
+        }
+
+            .main-header-nav > ul > li:first-child {
+                border-left: none !important;
+                padding-left: 0 !important;
+            }
+
+            .main-header-nav > ul > li > a {
+                text-decoration: none !important;
+                color: #000 !important;
+                font-size: 12px !important;
+                transition: 0.3s !important;
+            }
+
+                .main-header-nav > ul > li > a:hover {
+                    color: #e50914 !important;
+                }
+
+
+
+/*welcome
+
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #111;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.4s ease;
+    z-index: 9999;
+}
+
+    .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+    }*/

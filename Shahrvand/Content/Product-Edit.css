@@ -1,0 +1,224 @@
+﻿.edit-product-container {
+    max-width: 950px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px 40px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    direction: rtl;
+    font-family: "Rubik", sans-serif;
+}
+
+.edit-title {
+    color: #c52014;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.edit-divider {
+    border: none;
+    border-top: 2px solid #57b55a;
+    margin: 15px 0 30px;
+}
+
+.edit-form-grid {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.edit-image-section {
+    text-align: center;
+}
+
+.product-image-preview {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    margin-bottom: 15px;
+}
+
+.edit-input-file {
+    display: block;
+    width: 100%;
+    border: 2px dashed #57b55a;
+    padding: 8px;
+    border-radius: 10px;
+    background: #f9fff9;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+    .edit-input-file:hover {
+        background: #e8f8e9;
+    }
+
+.edit-details-section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.edit-form-row {
+    display: flex;
+    flex-direction: column;
+}
+
+.edit-label {
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 6px;
+}
+
+.edit-input,
+.edit-textarea {
+    border: 1.8px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    background: #fafafa;
+    transition: 0.2s ease;
+}
+
+    .edit-input:focus,
+    .edit-textarea:focus {
+        border-color: #57b55a;
+        box-shadow: 0 0 0 3px rgba(87,181,90,0.15);
+        outline: none;
+    }
+
+.edit-textarea {
+    height: 90px;
+    resize: none;
+}
+
+.checkbox-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.edit-checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: #57b55a;
+}
+
+.edit-buttons {
+    text-align: center;
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.edit-btn {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s ease;
+    color: #fff;
+    text-decoration: none;
+}
+
+    .edit-btn.save {
+        background: linear-gradient(135deg, #57b55a, #3e9144);
+    }
+
+        .edit-btn.save:hover {
+            background: linear-gradient(135deg, #3e9144, #57b55a);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(87,181,90,0.3);
+        }
+
+    .edit-btn.back {
+        background: #c52014;
+    }
+
+        .edit-btn.back:hover {
+            background: #a31b10;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(197,32,20,0.3);
+        }
+
+@media (max-width: 768px) {
+    .edit-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image-preview {
+        height: 200px;
+    }
+
+    .edit-buttons {
+        flex-direction: column;
+    }
+}
+/* دکمه بازگشت */
+.back-container {
+    text-align: left;
+    margin: 30px 0 20px 0;
+    direction: rtl;
+}
+
+.btn-back {
+    background: #404040;
+    padding: 7px 18px;
+    border-radius: 6px;
+    color: #fff !important;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.25s ease;
+    opacity: 0.9;
+}
+
+    .btn-back:hover {
+        opacity: 1;
+        background: #4c4c4c;
+    }
+
+/*submit button*/
+/* بسته‌بندی کل ورودی */
+.file-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+/* پنهان کردن input زشت پیش‌فرض */
+.edit-input-file {
+    display: none;
+}
+
+/* دکمه انتخاب عکس */
+.file-label {
+    background: #2fa84f;
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s;
+    border: none;
+    box-shadow: 0 3px 7px rgba(0,0,0,0.12);
+}
+
+    .file-label:hover {
+        background: #279344;
+    }
+
+/* متن کنار دکمه */
+.file-name {
+    font-size: 14px;
+    color: #444;
+}

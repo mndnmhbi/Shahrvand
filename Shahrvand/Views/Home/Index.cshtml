@@ -1,0 +1,109 @@
+﻿@model IEnumerable<Shahrvand.Models.Prodoct>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+
+<div class="product-wrapper">
+    <!-- full-width green background -->
+    <div class="product-inner">
+        <div class="product-list-area">
+            <!-- left: cards (flex:1) -->
+            <button class="nav-arrow left"><i class="fas fa-chevron-left"></i></button>
+            <div class="product-list">
+                @foreach (var item in Model)
+                {
+                    <div class="product-card">
+                        <div class="card-media">
+                            @if (item.ImageURL == null)
+                            {
+                                <img src="~/Content/images/Notfound.jpeg" alt="@item.Name" />
+                            }
+                            else
+                            {
+                                <img src="@Url.Content(item.ImageURL)" alt="@item.Name" />
+                            }
+                        </div>
+
+                        <a class="title" href="/Products/Details/@item.ID">@item.Name</a>
+
+                        <p class="price">@item.OrginalPrice تومان</p>
+
+                        <button class="add-btn" aria-label="اضافه به سبد">+</button>
+                    </div>
+                }
+            </div>
+
+            <button class="nav-arrow right"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <aside class="product-side">
+            <!-- right: title + تصویر سبد + دکمه -->
+            <h3 class="side-title">پرفروش‌ترین<br>محصولات</h3>
+            <img class="side-illustration" src="~/Content/images/basket.png" alt="سبد خرید">
+            <a class="side-cta" href="all-products.html">مشاهده همه</a>
+        </aside>
+
+    </div>
+</div>
+
+<div class="banners">
+    <a href="milk-products.html">
+        <img src="~/Content/images/labaniat.jpg" alt="بنر لبنیات">
+    </a>
+    <a href="cleaning-products.html">
+        <img src="~/Content/images/shoandeh.jpg" alt="بنر شوینده">
+    </a>
+    <a href="skin-care-products.html">
+        <img src="~/Content/images/skin-care.jpg" alt="بنر ارایشی">
+    </a>
+</div>
+
+<div class="product-wrapper-second">
+    <!-- full-width green background -->
+    <div class="product-inner">
+        <!-- centered container (1250px) -->
+
+        <div class="product-list-area">
+            <!-- left: cards (flex:1) -->
+            <button class="nav-arrow left"><i class="fas fa-chevron-left"></i></button>
+
+            <div class="product-list">
+                @foreach (var item in Model)
+                {
+                    <div class="product-card">
+                        <div class="card-media">
+                            @if (item.ImageURL == null)
+                            {
+                                <img src="~/Content/images/Notfound.jpeg" alt="@item.Name" />
+                            }
+                            else
+                            {
+                                <img src="@Url.Content(item.ImageURL)" alt="@item.Name" />
+                            }
+                        </div>
+
+                        <a class="title" href="/Products/Details/@item.ID">@item.Name</a>
+
+                        <p class="price">@item.OrginalPrice تومان</p>
+
+                        <button class="add-btn" aria-label="اضافه به سبد">+</button>
+                    </div>
+                }
+            </div>
+
+            <button class="nav-arrow right"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <aside class="product-side">
+            <!-- right: title + تصویر سبد + دکمه -->
+            <h3 class="side-title">محبوب ترین<br>محصولات</h3>
+            <img class="side-illustration" src="~/Content/images/basket.png" alt="سبد خرید">
+            <a class="side-cta" href="all-products.html">مشاهده همه</a>
+        </aside>
+
+    </div>
+</div>
+
+

@@ -1,0 +1,110 @@
+﻿@model Shahrvand.Models.Prodoct
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+
+@using (Html.BeginForm("Create", "Products", FormMethod.Post, new { id = "form", enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="custom-form">
+        <h4>ایجاد محصول جدید</h4>
+        <hr />
+
+        @Html.ValidationSummary(true, "", new { @class = "validation-summary" })
+
+        <div class="form-row">
+            <span class="required">*</span>@Html.LabelFor(model => model.CategoryID, "دسته‌بندی")
+            <div class="input-box">
+                @Html.DropDownListFor(x => x.CategoryID,
+                    new[] {
+                        new SelectListItem { Text = "مواد غذایی", Value = "1" },
+                        new SelectListItem { Text = "آرایشی و بهداشتی", Value = "2" },
+                        new SelectListItem { Text = "نظافت و شستشو", Value = "3" },
+                        new SelectListItem { Text = "سلامت", Value = "4" },
+                        new SelectListItem { Text = "ابزار و ملزومات", Value = "5" }
+                    },
+                    "یک دسته‌بندی را انتخاب کنید",
+                    new { @class = "dropdown" })
+                @Html.ValidationMessageFor(model => model.CategoryID, "", new { @class = "validation-message" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            <span class="required">*</span>@Html.LabelFor(model => model.Name, "نام محصول")
+            <div class="input-box">
+                @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "input-field" } })
+                @Html.ValidationMessageFor(model => model.Name, "", new { @class = "validation-message" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            @Html.LabelFor(model => model.Producer, "تولیدکننده")
+            <div class="input-box">
+                @Html.EditorFor(model => model.Producer, new { htmlAttributes = new { @class = "input-field" } })
+                @Html.ValidationMessageFor(model => model.Producer, "", new { @class = "validation-message" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            @Html.LabelFor(model => model.Description, "توضیحات")
+            <div class="input-box">
+                @Html.TextAreaFor(model => model.Description, new { @class = "textarea-field" })
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "validation-message" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            <span class="required">*</span>@Html.LabelFor(model => model.OrginalPrice, "قیمت اصلی")
+            <div class="input-box">
+                @Html.TextBoxFor(model => model.OrginalPrice, new { @class = "input-field", type = "number", min = "0", step = "1000" })
+                @Html.ValidationMessageFor(model => model.OrginalPrice, "", new { @class = "validation-message" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            @Html.LabelFor(model => model.DiscountPrice, "قیمت با تخفیف")
+            <div class="input-box">
+                @Html.TextBoxFor(model => model.DiscountPrice, new { @class = "input-field", type = "number", min = "0", step = "1000" })
+                @Html.ValidationMessageFor(model => model.DiscountPrice, "", new { @class = "validation-message" })
+            </div>
+        </div>
+
+        <div class="form-row checkbox-row">
+            @Html.Label("موجودی انبار")
+            <div class="radio-group">
+                <label class="custom-radio">
+                    <input type="radio" name="IsAvailable" value="true" checked />
+                    <span>موجود </span>
+                </label>
+                <label class="custom-radio">
+                    <input type="radio" name="IsAvailable" value="false" />
+                    <span>ناموجود</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-row">
+            @Html.LabelFor(model => model.ImageURL, "تصویر محصول")
+            <div class="input-box file-upload">
+                <input type="file" name="ImageFile" accept=".jpg,.jpeg,.png,.webp" />
+                @Html.ValidationMessageFor(model => model.ImageURL, "", new { @class = "validation-message" })
+            </div>
+        </div>
+
+        <div class="form-row submit-row">
+            <input type="submit" value="ثبت محصول" class="submit-btn" />
+        </div>
+    </div>
+}
+
+<div class="back-container">
+    @Html.ActionLink("بازگشت", "Index", null, new { @class = "btn-back" })
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

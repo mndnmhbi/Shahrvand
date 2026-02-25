@@ -1,0 +1,147 @@
+﻿* {
+    box-sizing: border-box;
+    font-family: Vazirmatn, sans-serif;
+}
+
+.auth-body {
+    background: linear-gradient(135deg, #f5fff8, #ffffff);
+    min-height: 100vh;
+}
+
+/* Top Nav */
+.auth-top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 60px;
+    background: white;
+    border-bottom: 1px solid #eee;
+}
+
+.auth-logo img {
+    height: 40px;
+}
+
+.auth-links a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #444;
+    font-size: 14px;
+}
+
+    .auth-links a:hover {
+        color: #0f9d58;
+    }
+
+/* Card */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 15px;
+}
+
+.auth-card {
+    background: white;
+    width: 420px;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.08);
+}
+
+    .auth-card h2 {
+        margin-bottom: 5px;
+        color: #222;
+    }
+
+.auth-subtitle {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Floating Inputs */
+.floating-field {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.auth-input {
+    width: 100%;
+    padding: 14px 40px 14px 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 14px;
+}
+
+.floating-field label {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    color: #999;
+    background: white;
+    padding: 0 5px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    transition: .3s;
+}
+
+.auth-input:focus + label,
+.auth-input:not(:placeholder-shown) + label {
+    top: -7px;
+    font-size: 12px;
+    color: #0f9d58;
+}
+
+/* Password */
+.password-field .toggle-pass {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #777;
+}
+
+/* Button */
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #0f9d58;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+    .auth-btn:hover {
+        background: #0c7d46;
+    }
+
+/* Footer */
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+    .auth-footer a {
+        color: #d32f2f;
+        text-decoration: none;
+    }
+
+/* Errors */
+.field-validation-error {
+    font-size: 12px;
+    color: #d32f2f;
+}
+
+.error-summary {
+    background: #ffecec;
+    color: #d32f2f;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}

@@ -1,0 +1,110 @@
+﻿@model Shahrvand.Models.User
+@{
+    ViewBag.Title = "ثبت نام";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>ثبت نام | شهروند</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <link href="~/Content/Auth.css" rel="stylesheet" />
+
+</head>
+<body class="auth-body">
+
+    <!-- Top Mini Nav -->
+    <div class="auth-top-nav">
+        <a href="~/Home/Index" class="auth-logo">
+            <img src="~/Content/images/shar-logo.png" alt="Shahrvand" />
+        </a>
+
+        <div class="auth-links">
+            <a href="~/Home/Index">خانه</a>
+            <a href="~/Products/Index">همه محصولات</a>
+            <a href="~/Home/Contact_Us">ارتباط با ما</a>
+            <a href="~/Home/Faq">سوالات متداول</a>
+        </div>
+    </div>
+
+    <!-- Register Card -->
+    <div class="auth-container">
+        <div class="auth-card">
+
+            <h2>ایجاد حساب کاربری</h2>
+            <p class="auth-subtitle">برای خرید و استفاده از امکانات وارد شوید</p>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(true, "", new { @class = "error-summary" })
+
+                <!-- Username -->
+                <div class="floating-field">
+                    @Html.TextBoxFor(m => m.UserName, new { @class = "auth-input", required = "required" })
+                    <label>نام کاربری</label>
+                    @Html.ValidationMessageFor(m => m.UserName)
+                </div>
+
+                <!-- Email -->
+                <div class="floating-field">
+                    @Html.TextBoxFor(m => m.Email, new { @class = "auth-input", type = "email" })
+                    <label>ایمیل</label>
+                    @Html.ValidationMessageFor(m => m.Email)
+                </div>
+
+                <!-- Phone -->
+                <div class="floating-field">
+                    @Html.TextBoxFor(m => m.Phone, new { @class = "auth-input" })
+                    <label>شماره تماس</label>
+                    @Html.ValidationMessageFor(m => m.Phone)
+                </div>
+
+                <!-- Password -->
+                <div class="floating-field password-field">
+                    @Html.PasswordFor(m => m.Password, new { @class = "auth-input", id = "password" })
+                    <label>رمز عبور</label>
+                    <i class="fa fa-eye toggle-pass" onclick="togglePassword('password', this)"></i>
+                    @Html.ValidationMessageFor(m => m.Password)
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="floating-field password-field">
+                    @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "auth-input", id = "confirmPassword" })
+                    <label>تکرار رمز عبور</label>
+                    <i class="fa fa-eye toggle-pass" onclick="togglePassword('confirmPassword', this)"></i>
+                    @Html.ValidationMessageFor(m => m.ConfirmPassword)
+                </div>
+
+                <button type="submit" class="auth-btn">
+                    ثبت نام
+                </button>
+            }
+
+            <div class="auth-footer">
+                حساب کاربری داری؟
+                <a href="~/User/Login">وارد شو</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function togglePassword(id, icon) {
+            const input = document.getElementById(id);
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.replace("fa-eye", "fa-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.replace("fa-eye-slash", "fa-eye");
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+﻿@model Shahrvand.Models.Comment
+
+@{
+    ViewBag.Title = "CommentEdit";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+
+@section styles{
+    <link href="~/Content/EditComment.css" rel="stylesheet" />
+}
+
+<div class="edit-comment-wrapper">
+
+    <h2 class="edit-title">✏️ ویرایش نظر کاربر</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ID)
+
+        <div class="edit-card">
+
+            <div class="form-group">
+                <label>نام کاربر</label>
+                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "نام کاربر" })
+            </div>
+
+            <div class="form-group">
+                <label>ایمیل</label>
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "ایمیل" })
+            </div>
+
+            <div class="form-group">
+                <label>متن نظر</label>
+                @Html.TextAreaFor(m => m.Text, new { @class = "form-control textarea", rows = 5 })
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label>
+                    @Html.CheckBoxFor(m => m.IsAccepted)
+                    تأیید شده
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-save">
+                    💾 ذخیره تغییرات
+                </button>
+
+                <a href="@Url.Action("Index")" class="btn-cancel">
+                    ⬅ بازگشت
+                </a>
+            </div>
+
+        </div>
+    }
+</div>

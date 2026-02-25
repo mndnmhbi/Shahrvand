@@ -1,0 +1,256 @@
+﻿:root {
+    --green: #57b55a;
+    --card-width: 230px;
+}
+
+.product-wrapper {
+    width: 100%;
+    background: var(--green);
+    padding: 28px 0;
+    border-radius: 5px;
+    margin-top: 70px;
+}
+
+.product-wrapper-second {
+    width: 100%;
+    background: #c52014;
+    padding: 28px 0;
+    border-radius: 5px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.product-inner {
+    width: 1250px;
+    margin: 0 auto;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* left area (cards) */
+.product-list-area {
+    position: relative;
+    flex: 1 1 auto; /* پهنای باقی را می‌گیرد */
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+/* nav arrows */
+.nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 44px;
+    height: 64px;
+    background: rgba(255,255,255,0.9);
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+    .nav-arrow.left {
+        left: 8px;
+    }
+
+    .nav-arrow.right {
+        right: 8px;
+    }
+
+    .nav-arrow i {
+        color: #444;
+        font-size: 18px;
+    }
+
+/* horizontal scroll list */
+.product-list {
+    overflow-x: auto;
+    display: flex;
+    gap: 22px;
+    padding: 6px 70px; /* padding to make space for arrows */
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+}
+    /* hide default scrollbar (modern browsers) */
+    .product-list::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .product-list::-webkit-scrollbar-thumb {
+        background: rgba(0,0,0,0.12);
+        border-radius: 999px;
+    }
+
+/* product card */
+.product-card {
+    background: #fff;
+    width: var(--card-width);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 0 rgba(255,255,255,0); /* default no visible white shadow */
+    transition: box-shadow .25s ease, transform .25s ease;
+    flex: 0 0 auto; /* fixed width, don't shrink */
+}
+
+    .product-card .card-media {
+        width: 100%;
+        height: 110px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-radius: 8px;
+        background: #fff;
+    }
+
+    .product-card img {
+        max-width: 90%;
+        max-height: 100%;
+        display: block;
+    }
+
+    .product-card .price {
+        color: #d93025;
+        font-weight: 700;
+        margin: 10px 0 6px;
+        font-size: 14px;
+    }
+
+    .product-card .title {
+        font-size: 14px;
+        color: #333;
+        margin: 0 0 16px;
+        margin-top:10px;
+        line-height: 1.25;
+        min-height: 36px;
+        text-decoration:underline;
+    }
+
+/* small circular + button bottom-left */
+.add-btn {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: #0078ff;
+    color: #fff;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .6s cubic-bezier(.2,.9,.2,1);
+}
+
+    /* rotate on hover (360deg) */
+    .add-btn:hover {
+        transform: rotate(360deg);
+    }
+
+/* subtle white shadow on card hover + slight lift */
+.product-card:hover {
+    box-shadow: 0 10px 30px rgba(255,255,255,0.18);
+    cursor:pointer;
+}
+
+/* right sidebar */
+.product-side {
+    width: 260px; /* همون بخش بار سمت راست */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    color: #fff;
+    text-align: center;
+}
+
+    .product-side .side-title {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.05;
+        font-weight: 700;
+    }
+
+.side-illustration {
+    width: 140px;
+    height: auto;
+    display: block;
+}
+
+.side-cta {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.5);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    background: transparent;
+    transition: background-color .18s ease, transform .12s ease;
+}
+
+    .side-cta:hover {
+        background-color: rgba(255,255,255,0.06);
+        transform: translateY(-3px);
+    }
+
+.banners {
+    position: relative;
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    margin-left:40px;
+}
+
+    .banners a img {
+        width: 370px;
+        height: 200px;
+        border-radius: 12px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .banners a:hover img {
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    }
+.main-header {
+    background-color: #ffffff !important;
+}
+
+
+/*welcome*/
+
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: #fff;
+    padding: 16px 28px;
+    border-radius: 14px;
+    font-size: 15px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: all 0.5s ease;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+    .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+

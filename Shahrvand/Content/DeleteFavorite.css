@@ -1,0 +1,100 @@
+﻿.delete-fav-section {
+    display: flex;
+    justify-content: center;
+    margin: 60px 0;
+    font-family: inherit;
+}
+
+.delete-fav-card {
+    width: 520px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+    .delete-fav-card h2 {
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+.delete-warning {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.product-preview {
+    display: flex;
+    align-items: center;
+    background: #f8f8f8;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 30px;
+}
+
+    .product-preview .thumb img {
+        width: 90px;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .product-preview .info {
+        text-align: right;
+        margin-right: 15px;
+        flex: 1;
+    }
+
+    .product-preview h3 {
+        font-size: 16px;
+        margin-bottom: 6px;
+        color: #222;
+    }
+
+    .product-preview .producer {
+        font-size: 13px;
+        color: #666;
+    }
+
+    .product-preview .price {
+        font-size: 14px;
+        color: #000;
+        font-weight: bold;
+    }
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-delete {
+    background: #d32f2f;
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+    .btn-delete:hover {
+        background: #b71c1c;
+    }
+
+.btn-cancel {
+    background: #e0e0e0;
+    color: #333;
+    padding: 10px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+    .btn-cancel:hover {
+        background: #cfcfcf;
+    }

@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Shahrvand.Models.Prodoct>
+
+@*@section styles{
+    <link rel="stylesheet" href="~/Content/Product-card.css" />
+}*@
+
+@if (!Model.Any())
+{
+    <div class="no-result">
+        هیچ محصولی پیدا نشد 😕
+    </div>
+}
+else
+{
+    <div class="Pproduct-grid">
+        @foreach (var item in Model)
+        {
+            <div class="Pproduct-card">
+
+                <div class="Ccard-media">
+                    @if (item.ImageURL == null)
+                    {
+                        <img src="~/Content/images/Notfound.jpeg" alt="@item.Name" />
+                    }
+                    else
+                    {
+                        <img src="@Url.Content(item.ImageURL)" alt="@item.Name" />
+                    }
+                </div>
+
+                <div class="Pproduct-info">
+                    <a class="Ttitle" href="/Products/Details/@item.ID">
+                        @item.Name
+                    </a>
+
+                    <p class="Pprice">
+                        @item.OrginalPrice تومان
+                    </p>
+
+                    <div class="Pproduct-actions">
+                        <div class="Qquantity-control">
+                            <button class="Qqty-btn minus">-</button>
+                            <span class="Qquantity">1</span>
+                            <button class="Qqty-btn plus">+</button>
+                        </div>
+
+                        <button class="Aadd-to-cart">
+                            <i class="fa fa-shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        }
+    </div>
+}

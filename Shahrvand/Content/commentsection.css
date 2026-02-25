@@ -1,0 +1,147 @@
+﻿.comments-box {
+    margin-top: 40px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.08);
+    direction: rtl;
+}
+
+.comments-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #ff3e3e;
+    display: inline-block;
+    padding-bottom: 4px;
+    color: #ff3e3e;
+}
+
+.comments-list {
+    margin-bottom: 35px;
+}
+
+.comment-item {
+    background: #f7f7f7;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    transition: .25s;
+}
+
+    .comment-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 8px rgba(0,0,0,0.15);
+    }
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.comment-user {
+    font-weight: bold;
+    color: #333;
+}
+
+.comment-email {
+    color: #777;
+    direction: ltr;
+}
+
+.comment-text {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.7;
+}
+
+.add-comment-section h4 {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 18px;
+    color: #ff3e3e;
+}
+
+.comment-input {
+    margin-bottom: 15px;
+}
+
+    .comment-input label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+    }
+
+    .comment-input input,
+    .comment-input textarea {
+        width: 100%;
+        border: 2px solid #ddd;
+        padding: 9px 12px;
+        border-radius: 10px;
+        font-size: 15px;
+        transition: .2s;
+    }
+
+        .comment-input input:focus,
+        .comment-input textarea:focus {
+            border-color: #ff3e3e;
+            outline: none;
+        }
+
+.submit-comment-btn {
+    background: #ff3e3e;
+    color: white;
+    padding: 11px 28px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+    .submit-comment-btn:hover {
+        background: #d43232;
+        transform: translateY(-2px);
+    }
+
+
+
+
+
+.comment-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.comment-btn {
+    padding: 6px 14px;
+    font-size: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    font-weight: 500;
+}
+
+    .comment-btn.accept {
+        background-color: rgba(40, 167, 69, 0.15);
+        color: #198754;
+        border: 1px solid rgba(40, 167, 69, 0.4);
+    }
+
+        .comment-btn.accept:hover {
+            background-color: rgba(40, 167, 69, 0.25);
+        }
+
+    .comment-btn.reject {
+        background-color: rgba(220, 53, 69, 0.15);
+        color: #dc3545;
+        border: 1px solid rgba(220, 53, 69, 0.4);
+    }
+
+        .comment-btn.reject:hover {
+            background-color: rgba(220, 53, 69, 0.25);
+        }

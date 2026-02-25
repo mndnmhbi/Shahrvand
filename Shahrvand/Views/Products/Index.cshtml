@@ -1,0 +1,123 @@
+﻿@model IEnumerable<Shahrvand.Models.Prodoct>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+
+@section styles{
+    <link rel="stylesheet" href="~/Content/Product-card.css" />
+}
+
+<!-- All Products -->
+<section class="product-section">
+    <div class="section-header">
+        <h2>🛍️ همه محصولات</h2>
+        <span>جدیدترین محصولات فروشگاه</span>
+    </div>
+
+    <div class="Pproduct-wrapper">
+        <div class="Pproduct-inner">
+            <div class="Pproduct-list">
+                @foreach (var item in Model)
+                {
+                    <div class="Pproduct-card">
+                        <div class="Ccard-media">
+                            @if (item.ImageURL == null)
+                            {
+                                <img src="~/Content/images/Notfound.jpeg" alt="@item.Name" />
+                            }
+                            else
+                            {
+                                <img src="@Url.Content(item.ImageURL)" alt="@item.Name" />
+                            }
+                        </div>
+
+                        <div class="Pproduct-info">
+                            <a class="Ttitle" href="/Products/Details/@item.ID">@item.Name</a>
+                            <p class="Pprice">@item.OrginalPrice تومان</p>
+
+                            <div class="Pproduct-actions">
+                                <div class="Qquantity-control">
+                                    <button class="Qqty-btn minus">-</button>
+                                    <span class="Qquantity">1</span>
+                                    <button class="Qqty-btn plus">+</button>
+                                </div>
+                                <button class="Aadd-to-cart">
+                                    <i class="fa fa-shopping-cart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Most Visited -->
+<section class="product-section highlight">
+    <div class="section-header">
+        <h2>🔥 محصولات پربازدید</h2>
+        <span>محبوب‌ترین انتخاب کاربران</span>
+    </div>
+
+    <div class="Pproduct-wrapper">
+        <div class="Pproduct-inner">
+            <div class="Pproduct-list">
+                @foreach (var item in ViewBag.ModelMostVisited)
+                {
+                    <div class="Pproduct-card most-visited-card">
+                        <div class="badge-hot">HOT</div>
+
+                        <div class="Ccard-media">
+                            @if (item.ImageURL == null)
+                            {
+                                <img src="~/Content/images/Notfound.jpeg" alt="@item.Name" />
+                            }
+                            else
+                            {
+                                <img src="@Url.Content(item.ImageURL)" alt="@item.Name" />
+                            }
+                        </div>
+
+                        <div class="Pproduct-info">
+                            <a class="Ttitle" href="/Products/Details/@item.ID">@item.Name</a>
+                            <p class="Pprice">@item.OrginalPrice تومان</p>
+
+                            <div class="Pproduct-actions">
+                                <div class="Qquantity-control">
+                                    <button class="Qqty-btn minus">-</button>
+                                    <span class="Qquantity">1</span>
+                                    <button class="Qqty-btn plus">+</button>
+                                </div>
+                                <button class="Aadd-to-cart">
+                                    <i class="fa fa-shopping-cart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pagination -->
+<div style="width:fit-content; margin:0 auto">
+    <ul class="pagination">
+        @for (int i = 1; i <= ViewBag.PageCount; i++)
+        {
+            <li class="page-item @(ViewBag.PageID == i ? "active" : "")">
+                <a class="page-link" href="/Products/index/@i">@i</a>
+            </li>
+        }
+    </ul>
+</div>
+
+@if (User.IsInRole("Admin"))
+{
+    <div class="create-container">
+        @Html.ActionLink("ایجاد محصول جدید", "Create", null, new { @class = "btn-main" })
+    </div>
+}

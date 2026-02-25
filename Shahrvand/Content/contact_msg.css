@@ -1,0 +1,64 @@
+﻿.message-container {
+    width: fit-content;
+    margin: 80px auto;
+    padding: 25px 40px;
+    background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    font-family: "Rubik", sans-serif;
+    color: #004d40;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+    .message-container:hover {
+        box-shadow: 0 10px 25px rgba(0, 255, 255, 0.3);
+    }
+
+    .message-container h2 {
+        font-size: 20px;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .message-container span {
+        display: inline-block;
+        padding: 6px 15px;
+        border-radius: 8px;
+        font-weight: 500;
+        color: #fff;
+    }
+
+    .message-container .happy {
+        background: linear-gradient(135deg, #00e676, #00bfa5);
+        box-shadow: 0 0 10px rgba(0, 255, 128, 0.4);
+    }
+
+    .message-container .sad {
+        background: linear-gradient(135deg, #ff5252, #e53935);
+        box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+    }
+
+/* دکمه بازگشت */
+.back-container {
+    text-align: left;
+    margin: 30px 0 20px 0;
+    direction: rtl;
+}
+
+.btn-back {
+    background: #404040;
+    padding: 7px 18px;
+    border-radius: 6px;
+    color: #fff !important;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.25s ease;
+    opacity: 0.9;
+}
+
+    .btn-back:hover {
+        opacity: 1;
+        background: #4c4c4c;
+    }

@@ -1,0 +1,106 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+.footer {
+    width: 1250px;
+    height: 250px;
+    background-color: white;
+    position: relative;
+    bottom: 0;
+    font-family: "Rubik";
+    margin: 0 auto;
+    padding: 30px 20px;
+    box-sizing: border-box;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+.footer-top {
+    display: flex;
+    gap: 22px;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+    .footer-top h3 {
+        position: absolute;
+        right: 50px;
+        font-weight: 400;
+    }
+
+.footer-btn {
+    background: linear-gradient(90deg, #52b2af, #5fcac7);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-position 0.6s ease-in-out, transform 0.3s ease;
+    background-size: 200% 100%;
+    background-position: right center;
+    direction: rtl;
+}
+
+    .footer-btn:hover {
+        background-position: left center;
+    }
+
+.footer-content {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    justify-content: space-between;
+    text-align: right;
+    box-sizing: border-box;
+}
+
+.footer-logo {
+    flex: 0 0 120px;
+    text-align: center;
+}
+
+    .footer-logo img {
+        width: 70px;
+        height: auto;
+        border-radius: 8px;
+        display: block;
+        margin: 0 auto;
+        margin-bottom: 10px;
+    }
+
+    .footer-logo p {
+        margin: 0 auto;
+        font-size: 10px;
+        color: #222;
+        width: 100px;
+    }
+
+.footer-column {
+    flex: 1 1 0;
+    min-width: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+    .footer-column h4 {
+        margin: 0 0 6px 0;
+        font-size: 17px;
+        color: #000;
+    }
+
+    .footer-column a {
+        color: #333;
+        text-decoration: none;
+        font-size: 12px;
+        opacity: .9;
+        transition: color 0.18s ease, opacity 0.18s ease, transform 0.3s ease;
+    }
+
+        .footer-column a:hover {
+            color: #8a1818;
+            opacity: 1;
+            transform: translateX(-10px);
+        }

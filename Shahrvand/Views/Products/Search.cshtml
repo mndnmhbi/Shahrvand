@@ -1,0 +1,68 @@
+﻿@model IEnumerable<Shahrvand.Models.Prodoct>
+
+
+@{
+    ViewBag.Title = "جستجو";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+
+<link href="~/Content/search.css" rel="stylesheet" />
+<link rel="stylesheet" href="~/Content/Product-card.css" />
+
+<div class="search-page">
+
+    <div class="search-filters">
+        <input type="text" id="txtQ"
+               placeholder="نام محصول"
+               value="@ViewBag.Q" />
+
+        <input type="text" id="txtProducer"
+               placeholder="نام تولیدکننده"
+               value="@ViewBag.Producer" />
+
+        <button id="btnSearch">جستجو</button>
+    </div>
+
+    <div id="searchResult">
+        @Html.Partial("PartialResult", Model)
+    </div>
+
+
+</div>
+
+@section Scripts{
+    <script src="~/Scripts/jquery-3.3.1.min.js"></script>
+
+    <script>
+
+        function doSearch() {
+            $.ajax({
+                url: '/Products/SearchAjax',
+                type: 'POST',
+                data: {
+                    q: $("#txtQ").val(),
+                    producer: $("#txtProducer").val()
+                },
+                success: function (res) {
+                    $("#searchResult").html(res);
+                }
+            });
+        }
+        
+        $(document).on("click", "#btnSearch", function () {
+            doSearch();
+        });
+        
+        $(document).on("keydown", "#txtQ, #txtProducer", function (e) {
+            if (e.key === "Enter") {
+                doSearch();
+            }
+        });
+        
+        $(document).ready(function () {
+            doSearch();
+        });
+
+    </script>
+}
+

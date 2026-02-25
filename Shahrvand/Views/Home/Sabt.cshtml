@@ -1,0 +1,23 @@
+﻿@model Shahrvand.Models.Contact
+
+@{
+    ViewBag.Title = "Sabt";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+
+<div class="message-container">
+    <h2>کاربر گرامی @Model.name پیام شما ثبت شد.</h2>
+    @if (Model.satisfaction == "yes")
+    {
+        <span class="happy">خوشحالیم که از سایت ما راضی هستید 😊</span>
+    }
+    else
+    {
+        <span class="sad">در جهت بهبود امکانات سایت تلاش خواهیم کرد 😞</span>
+    }
+</div>
+
+<div class="back-container">
+    @Html.ActionLink("بازگشت به صفحه اصلی", "Index", null, new { @class = "btn-back" })
+</div>
+

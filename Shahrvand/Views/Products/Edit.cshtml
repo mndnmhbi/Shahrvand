@@ -1,0 +1,105 @@
+﻿@model Shahrvand.Models.Prodoct
+
+@{
+    ViewBag.Title = "ویرایش محصول";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+
+<div class="edit-product-container">
+    <h2 class="edit-title">ویرایش محصول</h2>
+    <hr class="edit-divider" />
+
+    @using (Html.BeginForm("Edit", "Products", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.ID)
+        @Html.ValidationSummary(true, "", new { @class = "validation-summary" })
+
+        <div class="edit-form-grid">
+            <!-- بخش عکس -->
+            <div class="edit-image-section">
+                <label class="edit-label">عکس محصول</label>
+                <div class="image-preview">
+                    @if (!string.IsNullOrEmpty(Model.ImageURL))
+                    {
+                        <img src="@Url.Content(Model.ImageURL)" alt="عکس محصول" class="product-image-preview" />
+                    }
+                    else
+                    {
+                        <img src="~/Content/images/Notfound.jpeg" alt="بدون تصویر" class="product-image-preview" />
+                    }
+                </div>
+                @*<input type="file" name="ImageFile" class="edit-input-file" accept="image/*" />*@
+                <div class="file-wrapper">
+                    <label for="ImageFile" class="file-label">انتخاب تصویر</label>
+                    <input type="file" name="ImageFile" id="ImageFile" class="edit-input-file" accept="image/*">
+                    <span class="file-name">هیچ فایلی انتخاب نشده</span>
+                </div>
+
+            </div>
+
+            <!-- بخش جزئیات -->
+            <div class="edit-details-section">
+                <div class="edit-form-row">
+                    <label class="edit-label">دسته‌بندی</label>
+                    @Html.DropDownListFor(x => x.CategoryID,
+                        new[]
+                        {
+                            new SelectListItem{Text="مواد غذایی", Value="1"},
+                            new SelectListItem{Text="آرایشی بهداشتی", Value="2"},
+                            new SelectListItem{Text="نظافت و شستشو", Value="3"},
+                            new SelectListItem{Text="سلامت", Value="4"},
+                            new SelectListItem{Text="ابزار و ملزومات", Value="5"}
+                        },
+                        "یک گزینه را انتخاب کنید",
+                        new { @class = "edit-input" })
+                    @Html.ValidationMessageFor(model => model.CategoryID, "", new { @class = "validation-message" })
+                </div>
+
+                <div class="edit-form-row">
+                    <label class="edit-label">نام محصول</label>
+                    @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "edit-input" } })
+                    @Html.ValidationMessageFor(model => model.Name, "", new { @class = "validation-message" })
+                </div>
+
+                <div class="edit-form-row">
+                    <label class="edit-label">تولیدکننده</label>
+                    @Html.EditorFor(model => model.Producer, new { htmlAttributes = new { @class = "edit-input" } })
+                </div>
+
+                <div class="edit-form-row">
+                    <label class="edit-label">توضیحات</label>
+                    @Html.TextAreaFor(model => model.Description, new { @class = "edit-textarea" })
+                </div>
+
+                <div class="edit-form-row">
+                    <label class="edit-label">قیمت اصلی (تومان)</label>
+                    @Html.EditorFor(model => model.OrginalPrice, new { htmlAttributes = new { @class = "edit-input" } })
+                    @Html.ValidationMessageFor(model => model.OrginalPrice, "", new { @class = "validation-message" })
+                </div>
+
+                <div class="edit-form-row">
+                    <label class="edit-label">قیمت با تخفیف</label>
+                    @Html.EditorFor(model => model.DiscountPrice, new { htmlAttributes = new { @class = "edit-input" } })
+                </div>
+
+                <div class="edit-form-row checkbox-row">
+                    <label class="edit-label">موجود است؟</label>
+                    @Html.CheckBoxFor(model => model.IsAvailable, new { @class = "edit-checkbox" })
+                </div>
+            </div>
+        </div>
+
+        <div class="edit-buttons">
+            <button type="submit" class="edit-btn save">ذخیره تغییرات</button>
+            @Html.ActionLink("بازگشت", "Index", null, new { @class = "edit-btn back" })
+        </div>
+    }
+</div>
+<div class="back-container">
+    @Html.ActionLink("بازگشت", "Index", null, new { @class = "btn-back" })
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

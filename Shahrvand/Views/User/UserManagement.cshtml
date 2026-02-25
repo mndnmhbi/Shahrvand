@@ -1,0 +1,52 @@
+﻿@model IEnumerable<Shahrvand.Models.User>
+
+@{
+    ViewBag.Title = "User Management";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+
+@section styles{
+    <link rel="stylesheet" href="~/Content/usermanagment.css" />
+}
+
+<div class="user-management-container">
+
+    <div class="header">
+        <h2>User Management</h2>
+        <a href="@Url.Action("Register", "User")" class="btn-add-user">
+            + Add New User
+        </a>
+    </div>
+
+    <div class="user-grid">
+        @foreach (var user in Model)
+        {
+            <div class="user-card">
+                <div class="user-info">
+                    <h3>@user.UserName</h3>
+                    <span class="role @(user.Role.RoleName == "Admin" ? "admin" : "user")">
+                        @user.Role.RoleName
+                    </span>
+                </div>
+
+                <div class="user-details">
+                    <p><strong>Email:</strong> @user.Email</p>
+                    <p><strong>Phone:</strong> @user.Phone</p>
+                </div>
+
+                <div class="user-actions">
+                    <a href="@Url.Action("ToggleRole", "User", new { id = user.UserID })"
+                       class="btn-role">
+                        Change Role
+                    </a>
+
+                    <a href="@Url.Action("UserDelete", "User", new { id = user.UserID })"
+                       class="btn-delete">
+                        Delete
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+
+</div>
