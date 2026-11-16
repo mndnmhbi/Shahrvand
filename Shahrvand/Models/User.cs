@@ -17,7 +17,9 @@ namespace Shahrvand.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public User()
         {
+            this.Carts = new HashSet<Cart>();
             this.Favorites = new HashSet<Favorite>();
+            this.Orders = new HashSet<Orders>();
         }
     
         public long UserID { get; set; }
@@ -27,9 +29,16 @@ namespace Shahrvand.Models
         public string ConfirmPassword { get; set; }
         public string Email { get; set; }
         public string Phone { get; set; }
+        public string Profileimg { get; set; }
+        public Nullable<System.DateTime> RegisterDate { get; set; }
+        public string Fullname { get; set; }
     
-        public virtual Role Role { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Cart> Carts { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Favorite> Favorites { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Orders> Orders { get; set; }
+        public virtual Role Role { get; set; }
     }
 }

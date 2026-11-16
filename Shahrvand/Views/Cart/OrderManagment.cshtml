@@ -1,0 +1,96 @@
+﻿@model List<Shahrvand.Models.Orders>
+@{
+    ViewBag.Title = "مدیریت سفارشات";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+@section styles{
+    <link href="~/Content/OrderManagment.css" rel="stylesheet" />
+}
+<div class="orders-admin-page">
+    <div class="page-header">
+        <div>
+            <h2>
+                مدیریت سفارشات
+            </h2>
+            <p>
+                مشاهده و مدیریت تمامی سفارش های ثبت شده
+            </p>
+        </div>
+        <div class="header-stat">
+            <span>
+                تعداد سفارشات
+            </span>
+            <strong>
+                @Model.Count
+            </strong>
+        </div>
+    </div>
+
+    <div class="orders-table-box">
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th> شماره سفارش</th>
+                    <th>  مشتری  </th>
+                    <th>  تاریخ </th>
+                    <th> مبلغ </th>
+                    <th> وضعیت </th>
+                    <th>  عملیات </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    string statusClass = "";
+                    switch (item.Status)
+                    {
+                        case "در انتظار بررسی":
+                            statusClass = "pending";
+                            break;
+
+                        case "در حال آماده سازی":
+                            statusClass = "processing";
+                            break;
+
+                        case "ارسال شده":
+                            statusClass = "shipping";
+                            break;
+
+                        case "تحویل شده":
+                            statusClass = "delivered";
+                            break;
+
+                        case "لغو شده":
+                            statusClass = "cancelled";
+                            break;
+                    }
+                    <tr>
+                        <td>
+                            #@item.OrderID
+                        </td>
+                        <td>
+                            @item.FullName
+                        </td>
+                        <td>
+                            @item.OrderDate.ToString("yyyy/MM/dd")
+                        </td>
+                        <td>
+                            @String.Format("{0:N0}", item.TotalPrice)
+                            تومان
+                        </td>
+                        <td>
+                            <span class="status-badge @statusClass">
+                                @item.Status
+                            </span>
+                        </td>
+                        <td>
+                            <a href="@Url.Action("OrderDetails","Cart",new { id = item.OrderID })" class="manage-btn">
+                                مدیریت سفارش
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

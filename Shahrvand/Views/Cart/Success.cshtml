@@ -1,0 +1,57 @@
+﻿@{
+    ViewBag.Title = "ثبت سفارش";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+@section styles{
+    <link href="~/Content/Success.css" rel="stylesheet" />
+}
+<div class="success-page">
+    <div class="success-card">
+        <div class="success-icon">
+            <svg viewBox="0 0 52 52">
+                <circle class="circle" cx="26" cy="26" r="25" fill="none" />
+                <path class="check" fill="none" d="M14 27 L22 35 L38 18" />
+            </svg>
+        </div>
+        <h1 class="success-title">
+            سفارش شما با موفقیت ثبت شد
+        </h1>
+        <p class="success-text">
+            سفارش شما در سیستم ثبت گردید و در اسرع وقت بررسی خواهد شد.
+        </p>
+        <div class="order-info">
+            <div class="info-row">
+                <span>
+                    شماره سفارش
+                </span>
+                <strong>
+                    #@ViewBag.OrderID
+                </strong>
+            </div>
+            <div class="info-row">
+                <span>
+                    مبلغ پرداختی
+                </span>
+                <strong>
+                    @String.Format("{0:N0}", ViewBag.TotalPrice)
+                    تومان
+                </strong>
+            </div>
+            <div class="info-row">
+                <span>
+                    وضعیت سفارش
+                </span>
+                <strong class="status">
+                    در انتظار بررسی
+                </strong>
+            </div>
+        </div>
+        <div class="success-actions">
+            <a href="@Url.Action("MyOrders","Cart")" class="btn-outline">
+                سفارش‌های من
+            </a>
+            <a href="@Url.Action("Index","Home")" class="btn-primary">
+                بازگشت به فروشگاه </a>
+        </div>
+    </div>
+</div>

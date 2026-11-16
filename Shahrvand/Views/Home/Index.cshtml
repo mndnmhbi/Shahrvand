@@ -1,10 +1,8 @@
 ﻿@model IEnumerable<Shahrvand.Models.Prodoct>
-
 @{
     ViewBag.Title = "Index";
     Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
 }
-
 <div class="product-wrapper">
     <!-- full-width green background -->
     <div class="product-inner">
@@ -30,21 +28,21 @@
 
                         <p class="price">@item.OrginalPrice تومان</p>
 
-                        <button class="add-btn" aria-label="اضافه به سبد">+</button>
+                        <a href="@Url.Action("AddToCart","Cart",new { id = item.ID })"
+                           class="add-btn">
+                            +
+                        </a>
                     </div>
                 }
             </div>
 
             <button class="nav-arrow right"><i class="fas fa-chevron-right"></i></button>
         </div>
-
         <aside class="product-side">
-            <!-- right: title + تصویر سبد + دکمه -->
             <h3 class="side-title">پرفروش‌ترین<br>محصولات</h3>
             <img class="side-illustration" src="~/Content/images/basket.png" alt="سبد خرید">
             <a class="side-cta" href="all-products.html">مشاهده همه</a>
         </aside>
-
     </div>
 </div>
 
@@ -88,7 +86,10 @@
 
                         <p class="price">@item.OrginalPrice تومان</p>
 
-                        <button class="add-btn" aria-label="اضافه به سبد">+</button>
+                        <a href="@Url.Action("AddToCart","Cart",new { id = item.ID })"
+                           class="add-btn">
+                            +
+                        </a>
                     </div>
                 }
             </div>
@@ -97,7 +98,6 @@
         </div>
 
         <aside class="product-side">
-            <!-- right: title + تصویر سبد + دکمه -->
             <h3 class="side-title">محبوب ترین<br>محصولات</h3>
             <img class="side-illustration" src="~/Content/images/basket.png" alt="سبد خرید">
             <a class="side-cta" href="all-products.html">مشاهده همه</a>

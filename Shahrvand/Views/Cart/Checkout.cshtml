@@ -1,0 +1,206 @@
+﻿@model Shahrvand.Models.ViewModels.CheckoutViewModel
+@{
+    ViewBag.Title = "تسویه حساب";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+@section styles{
+    <link href="~/Content/Checkout.css" rel="stylesheet" />
+}
+<div class="checkout-page">
+    <h2 class="checkout-title">
+        اطلاعات سفارش
+    </h2>
+    <div class="checkout-container">
+        <div class="checkout-form-box">
+            @using (Html.BeginForm())
+            {
+                <div class="form-group">
+                    <label> نام و نام خانوادگی * </label>
+                    @Html.TextBoxFor(m => m.FullName, new { id = "FullName" })
+                    @Html.ValidationMessageFor(m => m.FullName)
+                </div>
+                <div class="receiver-box">
+                    <label>
+                        <input type="checkbox" id="sameUser" />
+                        تحویل گیرنده خودم هستم
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label> شماره تماس * </label>
+                    @Html.TextBoxFor(m => m.Phone)
+                    @Html.ValidationMessageFor(m => m.Phone)
+                </div>
+                <div class="form-group">
+                    <label> آدرس * </label>
+                    @Html.TextAreaFor(m => m.Address, new { rows = 4 })
+                    @Html.ValidationMessageFor(m => m.Address)
+                </div>
+
+
+                <div class="payment-wrapper">
+                    <h3 class="section-title"> روش پرداخت </h3>
+                    <div class="payment-options">
+                        <label class="payment-option active">
+                            <input type="radio" name="PaymentMethod" value="کارت بانکی" checked />
+                            <div class="payment-content">
+                                <i class="fa fa-credit-card"></i>
+                                <div>
+                                    <strong>پرداخت آنلاین</strong>
+                                    <span>پرداخت از طریق درگاه بانکی</span>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="PaymentMethod" value="پرداخت درب منزل" />
+                            <div class="payment-content">
+                                <i class="fa fa-money"></i>
+                                <div>
+                                    <strong>پرداخت در محل</strong>
+                                    <span>پرداخت هنگام تحویل سفارش</span>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio"  name="PaymentMethod" value="چک" />
+                            <div class="payment-content">
+                                <i class="fa fa-file-text-o"></i>
+                                <div>
+                                    <strong>پرداخت با چک</strong>
+                                    <span>ویژه مشتریان حقوقی</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="bankBox">
+                    <h3 class="section-title">
+                        انتخاب بانک
+                    </h3>
+                    <div class="bank-grid">
+                        <label class="bank-card">
+                            <input type="radio" name="BankName" value="ملت" checked />
+                            <img src="~/Content/BankLogos/mellat.png" />
+                            <span>ملت</span>
+                        </label>
+                        <label class="bank-card">
+                            <input type="radio"  name="BankName"  value="ملی" />
+                            <img src="~/Content/BankLogos/melli.png" />
+                            <span>ملی</span>
+                        </label>
+                        <label class="bank-card">
+                            <input type="radio" name="BankName"  value="صادرات" />
+                            <img src="~/Content/BankLogos/saderat.png" />
+                            <span>صادرات</span>
+                        </label>
+                        <label class="bank-card">
+                            <input type="radio" name="BankName"  value="سامان" />
+                            <img src="~/Content/BankLogos/saman.png" />
+                            <span>سامان</span>
+                        </label>
+                        <label class="bank-card">
+                            <input type="radio" name="BankName"  value="سپه" />
+                            <img src="~/Content/BankLogos/sepah.png" />
+                            <span>سپه</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>
+                        توضیحات بیشتر
+                    </label>
+                    <textarea name="Description" rows="4"></textarea>
+                </div>
+
+
+                <button type="submit" class="checkout-btn">
+                    ثبت سفارش
+                </button>
+            }
+        </div>
+        <div class="checkout-summary">
+            <h3>
+                خلاصه سفارش
+            </h3>
+            <div class="summary-row">
+                <span>
+                    مبلغ سفارش
+                </span>
+                <strong>
+                    @ViewBag.TotalPrice.ToString("N0")
+                    تومان
+                </strong>
+            </div>
+            <div class="summary-row">
+                <span>
+                    هزینه ارسال
+                </span>
+                <strong>
+                    رایگان
+                </strong>
+            </div>
+            <hr />
+            <div class="summary-row total">
+                <span>
+                    مبلغ قابل پرداخت
+                </span>
+                <strong>
+                    @ViewBag.TotalPrice.ToString("N0")
+                    تومان
+                </strong>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts{
+    <script>
+
+      var paymentCards = document.querySelectorAll(".payment-option");
+
+      paymentCards.forEach(function(card)
+            {
+              card.addEventListener("click", function()
+                 {
+                        paymentCards.forEach(x =>x.classList.remove("selected"));
+
+                         this.classList.add("selected");
+                  });
+            });
+
+       document.querySelector(".payment-option").classList.add("selected");
+
+
+        var bankCards =document.querySelectorAll(".bank-card");
+
+        bankCards.forEach(function(card)
+            {
+                 card.addEventListener("click", function()
+                     {
+                         bankCards.forEach(x =>x.classList.remove("selected"));
+
+                          this.classList.add("selected");
+                        });
+                });
+
+        document.querySelector(".bank-card").classList.add("selected");
+
+
+         var paymentMethods =document.querySelectorAll("input[name='PaymentMethod']");
+
+            paymentMethods.forEach(function(radio)
+                    {
+                        radio.addEventListener("change", function()
+                             {
+                           if (this.value === "کارت بانکی")
+                             {
+                                   document.getElementById("bankBox").style.display = "block";
+                           }
+                       else
+                      {
+            document.getElementById("bankBox").style.display = "none";
+                     }
+                 });
+            });
+
+    </script>
+}

@@ -1,0 +1,119 @@
+﻿@model List<Shahrvand.Models.Orders>
+@{
+    ViewBag.Title = "سفارش های من";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+@section styles{
+    <link href="~/Content/MyOrders.css" rel="stylesheet" />
+}
+<div class="orders-page">
+    <div class="page-header">
+        <h2>
+            سفارش های من
+        </h2>
+        <p>
+            وضعیت سفارش های ثبت شده شما
+        </p>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="empty-orders">
+            <img src="~/Content/Images/empty-order.png" />
+            <h3>
+                هنوز سفارشی ثبت نکرده اید
+            </h3>
+        </div>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            string statusClass = "";
+
+            switch (item.Status)
+            {
+                case "در انتظار بررسی":
+                    statusClass = "pending";
+                    break;
+
+                case "در حال آماده سازی":
+                    statusClass = "processing";
+                    break;
+
+                case "ارسال شده":
+                    statusClass = "shipping";
+                    break;
+
+                case "تحویل شده":
+                    statusClass = "delivered";
+                    break;
+
+                case "لغو شده":
+                    statusClass = "cancelled";
+                    break;
+            }
+
+        <div class="order-card">
+            <div class="order-top">
+                <div>
+                    <span class="label">
+                        شماره سفارش
+                    </span>
+                    <strong>
+                        #@item.OrderID
+                    </strong>
+                </div>
+                <span class="status @statusClass">
+                    @item.Status
+                </span>
+            </div>
+            <div class="order-info">
+                <div>
+                    <span>
+                        تاریخ ثبت
+                    </span>
+                    <strong>
+                        @item.OrderDate.ToString("yyyy/MM/dd")
+                    </strong>
+                </div>
+                <div>
+                    <span>
+                        مبلغ
+                    </span>
+                    <strong>
+                        @String.Format("{0:N0}", item.TotalPrice)
+                        تومان
+                    </strong>
+                </div>
+            </div>
+
+
+
+            <div class="order-products">
+                <span class="products-title">
+                    کالاهای سفارش
+                </span>
+                <div class="product-thumbs">
+                    @foreach (var product in item.OrderItems.Take(5))
+                    {
+                    <img src="@Url.Content(product.Prodoct.ImageURL)" title="@product.Prodoct.Name"  class="product-thumb" />
+                    }
+                    @if (item.OrderItems.Count() > 5)
+                    {
+                        <div class="more-products">
+                            +@(item.OrderItems.Count() - 5)
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="order-footer">
+                <a href="@Url.Action("OrderDetails", "Cart",  new { id = item.OrderID })"  class="details-btn">
+
+                    مشاهده جزئیات
+
+                </a>
+            </div>
+        </div>
+        }
+    }
+</div>

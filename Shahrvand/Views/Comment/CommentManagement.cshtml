@@ -1,16 +1,11 @@
 ﻿@model IEnumerable<Shahrvand.Models.Comment>
-
 @{
     ViewBag.Title = "مدیریت نظرات";
     Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
 }
-
 <link href="~/Content/CommentManagement.css" rel="stylesheet" />
-
 <div class="comment-management">
-
     <h2 class="page-title">مدیریت نظرات کاربران</h2>
-
     <table class="comment-table">
         <thead>
             <tr>
@@ -22,7 +17,6 @@
                 <th>عملیات</th>
             </tr>
         </thead>
-
         <tbody>
             @foreach (var item in Model)
             {
@@ -31,7 +25,6 @@
                 <td>@item.Email</td>
                 <td class="comment-text">@item.Text</td>
                 <td>@item.Prodoct.Name</td>
-
                 <!-- Status -->
                 <td class="status-cell">
                     @if (item.IsAccepted)
@@ -43,7 +36,6 @@
                         <span class="status rejected">✖</span>
                     }
                 </td>
-
                 <!-- Actions -->
                 <td class="action-cell">
 
@@ -61,22 +53,17 @@
                             رد
                         </a>
                     }
-
                     <a href="@Url.Action("CommentEdit", "Comment", new { id = item.ID })"
                        class="btn edit">
                         ویرایش
                     </a>
-
                     <a href="@Url.Action("Delete", "Comment", new { id = item.ID })"
                        class="btn delete">
                         حذف
                     </a>
-
                 </td>
-
             </tr>
             }
         </tbody>
     </table>
-
 </div>

@@ -1,0 +1,25 @@
+﻿@{
+    ViewBag.Title = "حذف سبد خرید";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+@section styles{
+    <link href="~/Content/ClearCartConfirm.css" rel="stylesheet" />
+}
+<div class="confirm-box">
+    <h2>
+        حذف سبد خرید
+    </h2>
+    <p>
+        آیا مطمئن هستید که می‌خواهید تمام محصولات موجود در سبد خرید حذف شوند؟
+    </p>
+    @using (Html.BeginForm())
+    {
+        <button type="submit" class="confirm-delete">
+            بله، حذف شود
+        </button>
+    }
+    <a href="@Url.Action("CartIndex","Cart")"
+       class="cancel-delete">
+        انصراف
+    </a>
+</div>

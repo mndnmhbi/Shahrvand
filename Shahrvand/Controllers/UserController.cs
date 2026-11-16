@@ -5,6 +5,8 @@ using System.Web;
 using System.Web.Mvc;
 using Shahrvand.Models;
 using System.Web.Security;
+using Shahrvand.Models.ViewModels;
+using System.IO;
 
 namespace Shahrvand.Controllers
 {
@@ -13,33 +15,28 @@ namespace Shahrvand.Controllers
     {
 
         ShahrvandDBEntities db = new ShahrvandDBEntities();
-
-        // GET: User
+        
         public ActionResult Index()
         {
             ViewBag.WelcomeUser = TempData["WelcomeUser"];
             return View();
         }
-
-        // GET: User/Details/5
+        
         public ActionResult Details(int id)
         {
             return View();
         }
-
-        // GET: User/Create
+        
         public ActionResult Create()
         {
             return View();
         }
-
-        // POST: User/Create
+        
         [HttpPost]
         public ActionResult Create(FormCollection collection)
         {
             try
             {
-                // TODO: Add insert logic here
 
                 return RedirectToAction("Index");
             }
@@ -48,20 +45,17 @@ namespace Shahrvand.Controllers
                 return View();
             }
         }
-
-        // GET: User/Edit/5
+        
         public ActionResult Edit(int id)
         {
             return View();
         }
-
-        // POST: User/Edit/5
+        
         [HttpPost]
         public ActionResult Edit(int id, FormCollection collection)
         {
             try
             {
-                // TODO: Add update logic here
 
                 return RedirectToAction("Index");
             }
@@ -88,27 +82,23 @@ namespace Shahrvand.Controllers
                     ModelState.AddModelError("", "این نام کاربری قبلا ثبت شده است");
                     return View();
                 }
-
                 else
                 {
                     registerUser.RoleID = 2;
+                    registerUser.RegisterDate = DateTime.Now;
                     db.Users.Add(registerUser);
                     db.SaveChanges();
                     return RedirectToAction("Login");
                 }
-
-
+                
             }
-
             return View();
         }
-        
         public ActionResult Login()
         {
             return View();
         }
-
-
+        
         [HttpPost]
         public ActionResult Login(string UserName, string Password)
         {
@@ -118,8 +108,7 @@ namespace Shahrvand.Controllers
                 return View();
             }
 
-            var user = db.Users
-                         .FirstOrDefault(u => u.UserName == UserName && u.Password == Password);
+            var user = db.Users.FirstOrDefault(u => u.UserName == UserName && u.Password == Password);
 
             if (user != null)
             {
@@ -139,10 +128,7 @@ namespace Shahrvand.Controllers
             FormsAuthentication.SignOut();
             return RedirectToAction("Index", "Home");
         }
-
-
-        //+++++++++++++++++++
-
+        
         [Authorize(Roles = "Admin")]
         public ActionResult UserManagement()
         {
@@ -165,8 +151,7 @@ namespace Shahrvand.Controllers
 
             return RedirectToAction("UserManagement");
         }
-
-        // GET: User/Delete/5
+        
         [Authorize(Roles = "Admin")]
         public ActionResult UserDelete(int id)
         {
@@ -177,8 +162,7 @@ namespace Shahrvand.Controllers
 
             return View(user);
         }
-
-        // POST: User/Delete
+        
         [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -195,6 +179,56 @@ namespace Shahrvand.Controllers
             return RedirectToAction("UserManagement");
         }
 
+        [Authorize]
+        public ActionResult Profile()
+        {
+            string username = User.Identity.Name;
 
+            var user = db.Users
+                .FirstOrDefault(x => x.UserName == username);
+
+            if (user == null)
+                return HttpNotFound();
+
+            var model = new UserProfileViewModel()
+            {
+                UserID = user.UserID,  Fullname = user.Fullname, UserName = user.UserName, Email = user.Email, Phone = user.Phone, Profileimg = user.Profileimg, RegisterDate = user.RegisterDate,
+                RoleName = user.Role != null ? user.Role.RoleName : "بدون نقش",
+                OrderCount = db.Orders.Count(x => x.UserID == user.UserID),
+                FavoriteCount = db.Favorites.Count(x => x.UserID == user.UserID)
+            };
+
+            return View(model);
+        }
+
+        [Authorize]
+        [HttpPost]
+        public ActionResult Profile( UserProfileViewModel model, HttpPostedFileBase ProfileFile)
+        {
+            string username = User.Identity.Name;
+
+            var user = db.Users .FirstOrDefault(x => x.UserName == username);
+
+            if (user == null)
+                return HttpNotFound();
+
+            user.Fullname = model.Fullname;
+
+            if (ProfileFile != null &&
+                ProfileFile.ContentLength > 0)
+            {
+                string fileName =  Guid.NewGuid().ToString() + Path.GetExtension(ProfileFile.FileName);
+
+                string path = Server.MapPath("~/Content/ProfileImages/" + fileName);
+
+                ProfileFile.SaveAs(path);
+
+                user.Profileimg = "/Content/ProfileImages/" + fileName;
+            }
+
+            db.SaveChanges();
+
+            return RedirectToAction("Profile");
+        }
     }
 }

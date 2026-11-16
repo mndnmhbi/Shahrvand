@@ -1,21 +1,17 @@
 ﻿@model IEnumerable<Shahrvand.Models.Prodoct>
-
 @{
     ViewBag.Title = "Index";
     Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
 }
-
 @section styles{
     <link rel="stylesheet" href="~/Content/Product-card.css" />
 }
-
 <!-- All Products -->
 <section class="product-section">
     <div class="section-header">
         <h2>🛍️ همه محصولات</h2>
         <span>جدیدترین محصولات فروشگاه</span>
     </div>
-
     <div class="Pproduct-wrapper">
         <div class="Pproduct-inner">
             <div class="Pproduct-list">
@@ -43,7 +39,8 @@
                                     <span class="Qquantity">1</span>
                                     <button class="Qqty-btn plus">+</button>
                                 </div>
-                                <button class="Aadd-to-cart">
+                                <button class="Aadd-to-cart"
+                                        data-id="@item.ID">
                                     <i class="fa fa-shopping-cart"></i>
                                 </button>
                             </div>
@@ -91,7 +88,8 @@
                                     <span class="Qquantity">1</span>
                                     <button class="Qqty-btn plus">+</button>
                                 </div>
-                                <button class="Aadd-to-cart">
+                                <button class="Aadd-to-cart"
+                                        data-id="@item.ID">
                                     <i class="fa fa-shopping-cart"></i>
                                 </button>
                             </div>
@@ -115,9 +113,59 @@
     </ul>
 </div>
 
+@section scripts{
+
+    <script>
+
+        document.querySelectorAll(".plus").forEach(btn => {
+
+            btn.addEventListener("click", function () {
+
+                let quantitySpan =this.parentElement.querySelector(".Qquantity");
+
+                let qty =parseInt(quantitySpan.innerText);
+
+                quantitySpan.innerText = qty + 1;
+            });
+
+        });
+
+        document.querySelectorAll(".minus").forEach(btn => {
+
+            btn.addEventListener("click", function () {
+
+                let quantitySpan =this.parentElement.querySelector(".Qquantity");
+
+                let qty =parseInt(quantitySpan.innerText);
+
+                if (qty > 1) {
+                    quantitySpan.innerText = qty - 1;
+                }
+            });
+
+        });
+        document.querySelectorAll(".Aadd-to-cart").forEach(btn => {
+
+            btn.addEventListener("click", function () {
+
+                let card =this.closest(".Pproduct-card");
+
+                let quantity =card.querySelector(".Qquantity").innerText;
+
+                let productId =this.dataset.id;
+
+                window.location.href ="/Cart/AddToCart?id=" + productId + "&quantity=" + quantity;
+
+            });
+
+        });
+    </script>
+}
 @if (User.IsInRole("Admin"))
 {
     <div class="create-container">
         @Html.ActionLink("ایجاد محصول جدید", "Create", null, new { @class = "btn-main" })
     </div>
 }
+
+

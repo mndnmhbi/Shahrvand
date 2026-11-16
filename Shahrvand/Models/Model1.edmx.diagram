@@ -4,18 +4,29 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="c50cb0d206224f499757798eec6c32c3" Name="Diagram1">
-        <EntityTypeShape EntityType="ShahrvandDBModel.Category" Width="1.5" PointX="0.75" PointY="1.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="ShahrvandDBModel.Comment" Width="1.5" PointX="5.25" PointY="1.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="ShahrvandDBModel.Prodoct" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
-        <EntityTypeShape EntityType="ShahrvandDBModel.Role" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="ShahrvandDBModel.User" Width="1.5" PointX="3" PointY="6" IsExpanded="true" />
+      <Diagram DiagramId="d7c6511c1927496b80599dd184b23d90" Name="Diagram1">
+        <EntityTypeShape EntityType="ShahrvandDBModel.Cart" Width="1.5" PointX="3" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShahrvandDBModel.CartItem" Width="1.5" PointX="5.25" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShahrvandDBModel.Category" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShahrvandDBModel.Comment" Width="1.5" PointX="5.25" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShahrvandDBModel.Favorite" Width="1.5" PointX="8.25" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShahrvandDBModel.OrderItem" Width="1.5" PointX="8.25" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShahrvandDBModel.Orders" Width="1.5" PointX="6" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShahrvandDBModel.Prodoct" Width="1.5" PointX="3" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShahrvandDBModel.Role" Width="1.5" PointX="1.5" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShahrvandDBModel.sysdiagram" Width="1.5" PointX="7.75" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShahrvandDBModel.User" Width="1.5" PointX="3.75" PointY="0.5" IsExpanded="true" />
+        <AssociationConnector Association="ShahrvandDBModel.FK_Cart_User" ManuallyRouted="false" />
+        <AssociationConnector Association="ShahrvandDBModel.FK_CartItem_Cart" ManuallyRouted="false" />
+        <AssociationConnector Association="ShahrvandDBModel.FK_CartItem_Prodoct" ManuallyRouted="false" />
         <AssociationConnector Association="ShahrvandDBModel.FK_Prodoct_Category" ManuallyRouted="false" />
         <AssociationConnector Association="ShahrvandDBModel.FK_Comment_Prodoct" ManuallyRouted="false" />
+        <AssociationConnector Association="ShahrvandDBModel.FK_Favorite_Prodoct" ManuallyRouted="false" />
+        <AssociationConnector Association="ShahrvandDBModel.FK_Favorite_User" ManuallyRouted="false" />
+        <AssociationConnector Association="ShahrvandDBModel.FK_OrderItem_Prodoct" ManuallyRouted="false" />
+        <AssociationConnector Association="ShahrvandDBModel.FK_Order_Order" ManuallyRouted="false" />
         <AssociationConnector Association="ShahrvandDBModel.FK_User_Role" ManuallyRouted="false" />
-        <EntityTypeShape EntityType="ShahrvandDBModel.Favorite" Width="1.5" PointX="5.25" PointY="4.875" />
-        <AssociationConnector Association="ShahrvandDBModel.FK_Favorite_Prodoct" />
-        <AssociationConnector Association="ShahrvandDBModel.FK_Favorite_User" />
+        <AssociationConnector Association="ShahrvandDBModel.FK_OrderItem_Orders" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

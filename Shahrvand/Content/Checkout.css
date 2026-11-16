@@ -1,0 +1,258 @@
+﻿.checkout-page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.checkout-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #0f7d3d;
+    font-weight: 700;
+}
+
+.checkout-container {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.checkout-form-box {
+    flex: 2;
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+}
+
+.checkout-summary {
+    flex: 1;
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+    position: sticky;
+    top: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="tel"],
+    .form-group textarea {
+        width: 100%;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 12px;
+        outline: none;
+    }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="tel"]:focus,
+        .form-group textarea:focus {
+            border-color: #0f7d3d;
+        }
+
+.checkout-btn {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    background: #0f7d3d;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+    .checkout-btn:hover {
+        background: #0a6330;
+    }
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+}
+
+.total {
+    font-size: 18px;
+    color: #0f7d3d;
+    font-weight: 700;
+}
+
+@media(max-width:900px) {
+
+    .checkout-container {
+        flex-direction: column;
+    }
+
+    .checkout-summary {
+        width: 100%;
+    }
+}
+
+
+
+.receiver-box {
+    margin-bottom: 20px;
+    background: #f8f8f8;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+    .receiver-box label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+    }
+
+.form-group select {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 12px;
+    outline: none;
+}
+
+    .form-group select:focus {
+        border-color: #0f7d3d;
+    }
+
+#bankBox {
+    transition: .3s;
+}
+
+
+
+.field-validation-error {
+    color: #e53935;
+    font-size: 13px;
+    display: block;
+    margin-top: 6px;
+}
+
+.input-validation-error {
+    border: 2px solid #e53935 !important;
+    background: #fff5f5;
+}
+
+
+.section-title {
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.payment-wrapper {
+    margin-bottom: 25px;
+}
+
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.payment-option {
+    border: 2px solid #e8e8e8;
+    border-radius: 15px;
+    padding: 15px;
+    cursor: pointer;
+    transition: .25s;
+    background: #fff;
+}
+
+    .payment-option:hover {
+        border-color: #0f7d3d;
+        transform: translateY(-2px);
+    }
+
+    .payment-option input {
+        display: none;
+    }
+
+.payment-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+    .payment-content i {
+        font-size: 26px;
+        color: #0f7d3d;
+    }
+
+    .payment-content strong {
+        display: block;
+    }
+
+    .payment-content span {
+        color: #777;
+        font-size: 13px;
+    }
+
+.payment-option.selected {
+    border-color: #0f7d3d;
+    background: #f4fff7;
+    box-shadow: 0 0 0 4px rgba(15,125,61,.12);
+}
+
+/* بانک ها */
+
+.bank-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(100px,1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.bank-card {
+    height: 110px;
+    border: 2px solid #e8e8e8;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: .25s;
+    background: white;
+}
+
+    .bank-card:hover {
+        transform: translateY(-3px);
+        border-color: #0f7d3d;
+    }
+
+    .bank-card input {
+        display: none;
+    }
+
+    .bank-card img {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+    }
+
+    .bank-card span {
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .bank-card.selected {
+        border-color: #0f7d3d;
+        background: #f4fff7;
+        box-shadow: 0 0 0 4px rgba(15,125,61,.12);
+    }

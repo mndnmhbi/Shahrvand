@@ -1,10 +1,11 @@
 ﻿@model Shahrvand.Models.Prodoct
-
 @{
     ViewBag.Title = "Create";
     Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
 }
-
+@section styles{
+    <link href="~/Content/CreateForm.css" rel="stylesheet" />
+}
 @using (Html.BeginForm("Create", "Products", FormMethod.Post, new { id = "form", enctype = "multipart/form-data" }))
 {
     @Html.AntiForgeryToken()
@@ -103,7 +104,6 @@
 <div class="back-container">
     @Html.ActionLink("بازگشت", "Index", null, new { @class = "btn-back" })
 </div>
-
 
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")

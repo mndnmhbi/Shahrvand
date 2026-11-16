@@ -1,0 +1,164 @@
+﻿@model Shahrvand.Models.Orders
+@{
+    ViewBag.Title = "جزئیات سفارش";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+@section styles{
+    <link href="~/Content/OrderDetails.css" rel="stylesheet" />
+}
+@{
+    string statusClass = "";
+    switch (Model.Status)
+    {
+        case "در انتظار بررسی":
+            statusClass = "pending";
+            break;
+
+        case "در حال آماده سازی":
+            statusClass = "processing";
+            break;
+
+        case "ارسال شده":
+            statusClass = "shipping";
+            break;
+
+        case "تحویل شده":
+            statusClass = "delivered";
+            break;
+
+        case "لغو شده":
+            statusClass = "cancelled";
+            break;
+    }
+}
+    <div class="order-details-page">
+        <div class="page-top">
+            <div>
+                <h2>
+                    سفارش #@Model.OrderID
+                </h2>
+                <span class="order-date">
+                    @Model.OrderDate.ToString("yyyy/MM/dd HH:mm")
+                </span>
+            </div>
+            <span class="status-badge @statusClass">
+                @Model.Status
+            </span>
+        </div>
+        <div class="details-grid">
+            <div class="customer-card">
+                <h3>
+                    اطلاعات مشتری
+                </h3>
+                <div class="info-row">
+                    <span>نام مشتری</span>
+                    <strong>@Model.FullName</strong>
+                </div>
+                <div class="info-row">
+                    <span>شماره تماس</span>
+                    <strong>@Model.Phone</strong>
+                </div>
+                <div class="info-row">
+                    <span>روش پرداخت</span>
+                    <strong>@Model.PaymentMethod</strong>
+                </div>
+                <div class="info-row">
+                    <span>بانک</span>
+                    <strong>@Model.BankName</strong>
+                </div>
+                <div class="info-row">
+                    <span>مبلغ سفارش</span>
+                    <strong>
+                        @String.Format("{0:N0}", Model.TotalPrice)
+                        تومان
+                    </strong>
+                </div>
+            </div>
+            <div class="address-card">
+                <h3>
+                    آدرس تحویل
+                </h3>
+                <p>
+                    @Model.Address
+                </p>
+                @if (!String.IsNullOrEmpty(Model.Description))
+                {
+                    <div class="description-box">
+                        <h4>
+                            توضیحات مشتری
+                        </h4>
+                        <p>
+                            @Model.Description
+                        </p>
+                    </div>
+                }
+
+            </div>
+        </div>
+
+
+        <div class="products-card">
+            <h3>
+                کالاهای سفارش
+            </h3>
+            @foreach (var item in Model.OrderItems)
+            {
+                <div class="product-row">
+                    <img src="@Url.Content(item.Prodoct.ImageURL)" class="product-image" />
+                    <div class="product-info">
+                        <strong>
+                            @item.Prodoct.Name
+                        </strong>
+                        <span>
+                            تعداد :
+                            @item.Count
+                        </span>
+                    </div>
+                    <div class="product-price">
+                        @String.Format("{0:N0}", item.Price)
+                        تومان
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="action-card">
+                <h3>
+                    مدیریت وضعیت سفارش
+                </h3>
+                @using (Html.BeginForm("ChangeOrderStatus", "Cart", FormMethod.Post))
+                {
+                    <input type="hidden" name="orderId" value="@Model.OrderID" />
+                    <div class="action-grid">
+                        <button type="submit" name="status" value="در انتظار بررسی" class="action-btn pending">
+
+                            در انتظار بررسی
+
+                        </button>
+                        <button type="submit" name="status" value="در حال آماده سازی" class="action-btn processing">
+
+                            در حال آماده سازی
+
+                        </button>
+                        <button type="submit" name="status" value="ارسال شده" class="action-btn shipping">
+
+                            ارسال شده
+
+                        </button>
+                        <button type="submit" name="status" value="تحویل شده" class="action-btn delivered">
+
+                            تحویل شده
+
+                        </button>
+                        <button type="submit" name="status" value="لغو شده" class="action-btn cancel">
+
+                            لغو سفارش
+
+                        </button>
+                    </div>
+                }
+            </div>
+        }
+    </div>

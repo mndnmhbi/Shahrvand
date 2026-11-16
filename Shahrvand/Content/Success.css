@@ -1,0 +1,158 @@
+﻿.success-page {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 650px;
+    background: white;
+    border-radius: 25px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0,0,0,.08);
+    animation: fadeIn .6s ease;
+}
+
+.success-icon {
+    width: 120px;
+    margin: 0 auto 25px;
+}
+
+    .success-icon svg {
+        width: 120px;
+        height: 120px;
+    }
+
+.circle {
+    stroke: #14a44d;
+    stroke-width: 3;
+    stroke-dasharray: 160;
+    stroke-dashoffset: 160;
+    animation: drawCircle .8s ease forwards;
+}
+
+.check {
+    stroke: #14a44d;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+    animation: drawCheck .5s ease forwards;
+    animation-delay: .7s;
+}
+
+.success-title {
+    color: #0f7d3d;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.success-text {
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 2;
+}
+
+.order-info {
+    background: #f8f9fa;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+}
+
+    .info-row strong {
+        color: #222;
+    }
+
+.status {
+    color: #f57c00 !important;
+}
+
+.success-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn-primary,
+.btn-outline {
+    padding: 14px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: #0f7d3d;
+    color: white;
+}
+
+    .btn-primary:hover {
+        background: #0a6330;
+    }
+
+.btn-outline {
+    border: 2px solid #0f7d3d;
+    color: #0f7d3d;
+}
+
+    .btn-outline:hover {
+        background: #0f7d3d;
+        color: white;
+    }
+
+@keyframes drawCircle {
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes drawCheck {
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:768px) {
+
+    .success-card {
+        padding: 25px;
+    }
+
+    .success-actions {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-outline {
+        width: 100%;
+    }
+}

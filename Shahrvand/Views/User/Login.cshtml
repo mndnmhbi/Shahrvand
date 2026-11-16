@@ -2,6 +2,10 @@
     Layout = null;
 }
 
+@section styles{
+    <link href="~/Content/Login.css" rel="stylesheet" />
+}
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -23,54 +27,54 @@
             <a href="~/Home/Index">خانه</a>
             <a href="~/Products/Index">همه محصولات</a>
             <a href="~/Home/Contact_Us">ارتباط با ما</a>
-            <a href="#">سؤالات متداول</a>
+            <a href="~/Home/FAQ">سؤالات متداول</a>
         </nav>
     </header>
 
     <!-- Login -->
-        <div class="login-wrapper">
-            <div class="login-card">
+    <div class="login-wrapper">
+        <div class="login-card">
 
-                <h2 class="login-title">ورود به حساب کاربری</h2>
-                <p class="login-subtitle">به فروشگاه شهروند خوش آمدید</p>
+            <h2 class="login-title">ورود به حساب کاربری</h2>
+            <p class="login-subtitle">به فروشگاه شهروند خوش آمدید</p>
 
-                <form method="post" action="@Url.Action("Login", "User")">
+            <form method="post" action="@Url.Action("Login", "User")">
 
-                    <!-- Username -->
-                    <div class="floating-group">
-                        <input type="text" name="UserName" required />
-                        <label>نام کاربری</label>
-                        <i class="fa fa-user"></i>
-                    </div>
+                <!-- Username -->
+                <div class="floating-group">
+                    <input type="text" name="UserName" required />
+                    <label>نام کاربری</label>
+                    <i class="fa fa-user"></i>
+                </div>
 
-                    <!-- Password -->
-                    <div class="floating-group">
-                        <input type="password" id="password" name="Password" required />
-                        <label>رمز عبور</label>
+                <!-- Password -->
+                <div class="floating-group">
+                    <input type="password" id="password" name="Password" required />
+                    <label>رمز عبور</label>
 
-                        <span class="toggle-password">
-                            <i class="fa fa-eye"></i>
-                        </span>
+                    <span class="toggle-password">
+                        <i class="fa fa-eye"></i>
+                    </span>
 
-                        <i class="fa fa-lock"></i>
-                    </div>
+                    <i class="fa fa-lock"></i>
+                </div>
 
-                    <button type="submit" class="login-btn">ورود</button>
+                <button type="submit" class="login-btn">ورود</button>
 
-                    <div class="login-links">
-                        <a href="#">رمز عبور را فراموش کرده‌اید؟</a>
-                    </div>
+                <div class="login-links">
+                    <a href="#">رمز عبور را فراموش کرده‌اید؟</a>
+                </div>
 
-                    <!-- Register CTA -->
-                    <div class="register-hint">
-                        <span>حساب کاربری ندارید؟</span>
-                        <a href="~/User/Register">ثبت‌نام کنید</a>
-                    </div>
+                <!-- Register CTA -->
+                <div class="register-hint">
+                    <span>حساب کاربری ندارید؟</span>
+                    <a href="~/User/Register">ثبت‌نام کنید</a>
+                </div>
 
-                </form>
-            </div>
+            </form>
         </div>
+    </div>
 
-        <script src="~/Scripts/Login.js"></script>
+    <script src="~/Scripts/Login.js"></script>
 </body>
 </html>

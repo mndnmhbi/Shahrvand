@@ -1,0 +1,82 @@
+﻿@{
+    ViewBag.Title = "سوالات متداول";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+@section styles{
+    <link href="~/Content/FAQ.css" rel="stylesheet" />
+}
+<div class="faq-page">
+    <div class="faq-header">
+        <h1>
+            سوالات متداول
+        </h1>
+        <p>
+            پاسخ رایج ترین سوالات کاربران شهروند
+        </p>
+    </div>
+    <div class="faq-container">
+        <div class="faq-item">
+            <button class="faq-question">
+                چگونه سفارش خود را پیگیری کنم؟
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                بعد از ثبت سفارش می‌توانید از بخش سفارش‌های من وضعیت سفارش خود را مشاهده کنید.
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                مدت زمان ارسال سفارش چقدر است؟
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                سفارش‌ها معمولاً بین 24 تا 72 ساعت کاری ارسال می‌شوند.
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                آیا امکان لغو سفارش وجود دارد؟
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                تا قبل از مرحله ارسال، امکان لغو سفارش از طریق پشتیبانی وجود دارد.
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                چگونه کالا را مرجوع کنم؟
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                در صورت وجود مشکل در کالا، تا 7 روز امکان ثبت درخواست مرجوعی خواهید داشت.
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                آیا پرداخت در محل فعال است؟
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                در برخی مناطق و برای برخی سفارش‌ها امکان پرداخت در محل وجود دارد.
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+
+document.querySelectorAll(".faq-question")
+.forEach(function(item){
+
+    item.addEventListener("click",function(){
+
+        let faq = this.parentElement;
+
+        faq.classList.toggle("active");
+
+    });
+
+});
+    </script>
+}

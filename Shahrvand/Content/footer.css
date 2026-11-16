@@ -104,3 +104,20 @@
             opacity: 1;
             transform: translateX(-10px);
         }
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(75, 255, 77, 0.45);
+    border-radius: 20px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #bdbdbd;
+    }

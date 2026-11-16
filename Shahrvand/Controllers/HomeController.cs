@@ -10,7 +10,6 @@ namespace Shahrvand.Controllers
     public class HomeController : Controller
     {
         ShahrvandDBEntities db = new ShahrvandDBEntities();
-        // GET: Index
         public ActionResult Index()
         {
             var products = db.Prodocts.ToList();
@@ -29,6 +28,18 @@ namespace Shahrvand.Controllers
             else
                 return View();
 
+        }
+        public ActionResult FAQ()
+        {
+            return View();
+        }
+        public ActionResult HelpCenter()
+        {
+            return View();
+        }
+        public ActionResult AboutUs()
+        {
+            return View();
         }
     }
 }

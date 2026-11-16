@@ -200,6 +200,7 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\CartController.cs" />
     <Compile Include="Controllers\CommentController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\ProductsController.cs" />
@@ -207,9 +208,16 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\Cart.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CartItem.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Category.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\CheckoutViewModel.cs" />
     <Compile Include="Models\Comment.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -222,17 +230,23 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Model1.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\Model1.cs">
+    <Compile Include="Models\Model1.Designer.cs">
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Models\Model11.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\Model1.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Model1.edmx</DependentUpon>
-    </Compile>
     <Compile Include="Models\MyRoleProvider.cs" />
+    <Compile Include="Models\OrderItem.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Orders.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Prodoct.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -240,17 +254,26 @@
     <Compile Include="Models\Role.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\sysdiagram.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\User.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\UserMetaData.cs" />
+    <Compile Include="Models\ViewModels\ProductCategory.cs" />
+    <Compile Include="Models\ViewModels\UserProfileViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\AboutUs.css" />
     <Content Include="Content\Auth.css" />
     <Content Include="Content\bootstrap-theme.css" />
     <Content Include="Content\bootstrap-theme.min.css" />
     <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\Cart.css" />
+    <Content Include="Content\Checkout.css" />
+    <Content Include="Content\ClearCartConfirm.css" />
     <Content Include="Content\comment-delete.css" />
     <Content Include="Content\CommentManagement.css" />
     <Content Include="Content\commentsection.css" />
@@ -258,9 +281,12 @@
     <Content Include="Content\CU-style.css" />
     <Content Include="Content\DeleteFavorite.css" />
     <Content Include="Content\EditComment.css" />
+    <Content Include="Content\FAQ.css" />
     <Content Include="Content\FavList.css" />
     <Content Include="Content\footer.css" />
+    <Content Include="Content\GroupManagement.css" />
     <Content Include="Content\header.css" />
+    <Content Include="Content\HelpCenter.css" />
     <Content Include="Content\images\boss.png" />
     <Content Include="Content\images\Braun-toothbrush.png" />
     <Content Include="Content\images\Caspian-spray.png" />
@@ -271,14 +297,19 @@
     <Content Include="Content\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Content\Login.css" />
     <Content Include="Content\main.css" />
+    <Content Include="Content\MyOrders.css" />
+    <Content Include="Content\OrderDetails.css" />
+    <Content Include="Content\OrderManagment.css" />
     <Content Include="Content\Product-card.css" />
     <Content Include="Content\Product-Delete.css" />
     <Content Include="Content\Product-Detail.css" />
     <Content Include="Content\Product-Edit.css" />
+    <Content Include="Content\Profile.css" />
     <Content Include="Content\scripts.js" />
     <Content Include="Content\searchStyle.css" />
     <Content Include="Content\style.css" />
     <Content Include="Content\contact_msg.css" />
+    <Content Include="Content\Success.css" />
     <Content Include="Content\usermanagment.css" />
     <Content Include="favicon.ico" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
@@ -292,7 +323,7 @@
     <Content Include="Models\Model1.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>
-      <LastGenOutput>Model1.cs</LastGenOutput>
+      <LastGenOutput>Model11.cs</LastGenOutput>
     </Content>
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
@@ -363,9 +394,23 @@
     <Content Include="Views\Comment\CommentEdit.cshtml" />
     <Content Include="Views\User\UserManagement.cshtml" />
     <Content Include="Views\User\UserDelete.cshtml" />
+    <Content Include="Views\Cart\CartIndex.cshtml" />
+    <Content Include="Views\Cart\ClearCartConfirm.cshtml" />
+    <Content Include="Views\Cart\_CartBadge.cshtml" />
+    <Content Include="Views\Cart\Checkout.cshtml" />
+    <Content Include="Views\Cart\Success.cshtml" />
+    <Content Include="Views\Cart\MyOrders.cshtml" />
+    <Content Include="Views\Cart\OrderManagment.cshtml" />
+    <Content Include="Views\Cart\OrderDetails.cshtml" />
+    <Content Include="Views\Products\GroupManagement.cshtml" />
+    <Content Include="Views\Home\FAQ.cshtml" />
+    <Content Include="Views\Home\HelpCenter.cshtml" />
+    <Content Include="Views\User\Profile.cshtml" />
+    <Content Include="Views\Home\AboutUs.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Content\ProfileImages\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff2" />
@@ -401,7 +446,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>11763</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:8080</IISUrl>
+          <IISUrl>http://localhost:5001</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

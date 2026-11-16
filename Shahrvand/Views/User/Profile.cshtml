@@ -1,0 +1,88 @@
+﻿@model Shahrvand.Models.ViewModels.UserProfileViewModel
+@{
+    ViewBag.Title = "پروفایل کاربری";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+@section styles{
+    <link href="~/Content/Profile.css" rel="stylesheet" />
+}
+@using (Html.BeginForm("Profile", "User", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.HiddenFor(m => m.UserID)
+    <div class="profile-page">
+        <div class="profile-sidebar">
+            <div class="profile-avatar">
+                @if (String.IsNullOrEmpty(Model.Profileimg))
+                {
+                    <img src="~/Content/images/Blank-profile.png" />
+                }
+                else
+                {
+                    <img src="@Url.Content(Model.Profileimg)" />
+                }
+            </div>
+            <div class="upload-box">
+                <label class="upload-btn">
+                    انتخاب عکس
+                    <input type="file"  name="ProfileFile" accept="image/*" />
+                </label>
+            </div>
+            <span class="role-badge">
+                @Model.RoleName
+            </span>
+        </div>
+
+        <div class="profile-content">
+            <div class="info-card">
+                <h3>
+                    اطلاعات حساب
+                </h3>
+                <div class="info-grid">
+                    <div>
+                        <span>نام و نام خانوادگی</span>
+                        <input type="text" name="Fullname" value="@Model.Fullname"  class="profile-input" />
+                    </div>
+                    <div>
+                        <span>نام کاربری</span>
+                        <strong>@Model.UserName</strong>
+                    </div>
+                    <div>
+                        <span>ایمیل</span>
+                        <strong>@Model.Email</strong>
+                    </div>
+                    <div>
+                        <span>شماره تماس</span>
+                        <strong>@Model.Phone</strong>
+                    </div>
+                    <div>
+                        <span>تاریخ عضویت</span>
+                        <strong>
+                            @(Model.RegisterDate?.ToString("yyyy/MM/dd"))
+                        </strong>
+                    </div>
+                </div>
+            </div>
+            <div class="stats-card">
+                <div class="stat-box">
+                    <span>@Model.OrderCount</span>
+                    <p>سفارش</p>
+                </div>
+                <div class="stat-box">
+                    <span>@Model.FavoriteCount</span>
+                    <p>علاقه مندی</p>
+                </div>
+            </div>
+            <div class="quick-links">
+                <a href="/Cart/MyOrders">
+                    سفارش های من
+                </a>
+                <a href="/Products/FavoriteList">
+                    محصولات محبوب
+                </a>
+            </div>
+            <button type="submit"  class="save-profile-btn">
+                ذخیره تغییرات
+            </button>
+        </div>
+    </div>
+}

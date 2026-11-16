@@ -1,0 +1,160 @@
+﻿@model IEnumerable<Shahrvand.Models.CartItem>
+@{
+    ViewBag.Title = "سبد خرید";
+    int totalPrice = 0;
+    var popularProducts = ViewBag.PopularProducts as List<Shahrvand.Models.Prodoct>;
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+@section styles{
+    <link href="~/Content/Cart.css" rel="stylesheet" />
+}
+<div class="cart-page">
+    <h2 class="cart-title">
+        سبد خرید من
+    </h2>
+    @if (!Model.Any())
+    {
+        <div class="empty-cart">
+            <i class="fa fa-cart-shopping"></i>
+            <h3>
+                سبد خرید شما خالی است
+            </h3>
+            <p>
+                هنوز محصولی به سبد خرید اضافه نکرده‌اید.
+            </p>
+        </div>
+    }
+    else
+    {
+        <div class="cart-container">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>تصویر</th>
+                        <th>محصول</th>
+                        <th>تعداد</th>
+                        <th>قیمت</th>
+                        <th>حذف</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        int productPrice = item.Prodoct.DiscountPrice > 0 ? item.Prodoct.DiscountPrice: item.Prodoct.OrginalPrice;
+                        int price = productPrice * item.Quantity.Value;
+                        totalPrice += price;
+                        <tr>
+                            <td>
+                                @if (item.Prodoct.ImageURL == null)
+                                {
+                                    <img src="~/Content/images/Notfound.jpeg" />
+                                }
+                                else
+                                {
+                                    <img src="@Url.Content(item.Prodoct.ImageURL)" />
+                                }
+                            </td>
+                            <td>
+                                @item.Prodoct.Name
+                            </td>
+                            <td>
+                                <div class="qty-box">
+                                    <a href="@Url.Action("IncreaseQuantity","Cart",new { id = item.CartItemID })"  class="qty-btn">  + </a>
+                                    <span class="qty-value">
+                                        @item.Quantity
+                                    </span>
+                                    <a href="@Url.Action("DecreaseQuantity","Cart",new { id = item.CartItemID })" class="qty-btn"> -  </a>
+                                </div>
+                            </td>
+                            <td>
+                                @price.ToString("N0") تومان
+                            </td>
+                            <td>
+                                <a href="@Url.Action("RemoveItem","Cart",new { id = item.CartItemID })" class="remove-btn" onclick="return confirm('این محصول از سبد حذف شود؟')">
+                                    حذف
+                                </a> 
+                            </td> 
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div class="cart-summary">
+                <h4>
+                    مجموع:
+                    @totalPrice.ToString("N0")
+                    تومان
+                </h4>
+                <div class="cart-actions">
+                    <a href="@Url.Action("Checkout","Cart")"  class="checkout-btn"> ادامه فرآیند خرید </a>
+                    <a href="@Url.Action("ClearCartConfirm","Cart")" class="clear-cart-btn"> حذف کل سبد خرید </a>
+                </div>
+            </div>
+        </div>
+    }
+        <div class="popular-section">
+            <h3>
+                محصولات پربازدید
+            </h3>
+            <div class="slider-wrapper">
+                <button id="prevBtn" class="slider-btn">
+                    ‹
+                </button>
+                 <div class="popular-products" id="slider">
+                    @foreach (var item in popularProducts)
+                     {
+                        <div class="product-card">
+                            <div class="card-media">
+                                @if (item.ImageURL == null)
+                                {
+                                    <img src="~/Content/images/Notfound.jpeg">
+                                }
+                                else
+                                {
+                                    <img src="@Url.Content(item.ImageURL)">
+                                }
+                            </div>
+                            <a class="title" href="/Products/Details/@item.ID">
+                                @item.Name
+                            </a>
+                            <p class="price">
+                                @((item.DiscountPrice > 0 ? item.DiscountPrice : item.OrginalPrice).ToString("N0"))
+                                تومان
+                            </p>
+                            <a href="@Url.Action("AddToCart","Cart",new { id = item.ID })" class="add-btn"> + </a>
+                        </div>
+                     }
+                </div>
+                <button id="nextBtn" class="slider-btn">
+                    ›
+                </button>
+            </div>
+        </div>
+    </div>
+
+@section scripts{
+
+    <script>
+        const slider = document.getElementById("slider");
+        document.getElementById("nextBtn")
+            .addEventListener("click", function () {
+
+                slider.scrollBy({
+                    left: 250,
+                    behavior: "smooth"
+                });
+
+            });
+
+        document.getElementById("prevBtn")
+            .addEventListener("click", function () {
+
+                slider.scrollBy({
+                    left: -250,
+                    behavior: "smooth"
+                });
+
+            });
+
+    </script>
+
+}

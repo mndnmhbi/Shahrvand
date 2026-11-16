@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Shahrvand.Models;
 using System.IO;
 using System.Data.Entity;
+using Shahrvand.Models.ViewModels;
 
 namespace Shahrvand.Controllers
 {
@@ -16,13 +17,10 @@ namespace Shahrvand.Controllers
         public ActionResult Index(int id = 1)
         {
             /* ===== Most Visited Products ===== */
-            var mostVisitedProducts = db.Prodocts.OrderByDescending(p => p.Visitors).Take(5).ToList();
-
+            var mostVisitedProducts = db.Prodocts.OrderByDescending(p => p.Visitors).Take(4).ToList();
             ViewBag.ModelMostVisited = mostVisitedProducts;
-
-
             /* ==== Pagination - All Products==== */
-            int take = 3;
+            int take = 8;
             int skip = (id - 1) * take;
 
             int count = db.Prodocts.Count();
@@ -38,12 +36,9 @@ namespace Shahrvand.Controllers
             var product = db.Prodocts.Find(id);
             if (product == null)
                 return HttpNotFound();
-
             // Visitor
             product.Visitors = (product.Visitors ?? 0) + 1;
             db.SaveChanges();
-
-
             // Favorite check
             ViewBag.IsFavorite = "no";
 
@@ -84,15 +79,12 @@ namespace Shahrvand.Controllers
 
             return PartialView("PartialComment", cmt);
         }
-
-
-        // GET: Products/Create
+        
         public ActionResult Create()
         {
             return View();
         }
-
-        // POST: Products/Create
+        
         [HttpPost]
         public ActionResult Create(Prodoct productitem , HttpPostedFileBase ImageFile)
         {
@@ -123,8 +115,6 @@ namespace Shahrvand.Controllers
                 return View();
             }
         }
-
-        // GET: Products/Edit/5
         public ActionResult Edit(int id)
         {
             Prodoct prodoct = db.Prodocts.Find(id);
@@ -173,17 +163,14 @@ namespace Shahrvand.Controllers
         [HttpGet]
         public ActionResult Delete(int id)
         {
-            var product = db.Prodocts
-                .Include(p => p.Category)   // برای اینکه Category.Name تو ویو نال نشه
-                .FirstOrDefault(p => p.ID == id);
+            var product = db.Prodocts.Include(p => p.Category) .FirstOrDefault(p => p.ID == id);
 
             if (product == null)
                 return HttpNotFound();
 
             return View(product);
         }
-
-
+        
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Delete(int id, FormCollection collection)
@@ -211,8 +198,7 @@ namespace Shahrvand.Controllers
                 return View(product);
             }
         }
-
-
+        
         //like botton
         [HttpPost]
         public ActionResult Like(int id)
@@ -234,9 +220,7 @@ namespace Shahrvand.Controllers
         {
             ViewBag.Q = q;
 
-            var products = db.Prodocts
-                .Where(p => string.IsNullOrEmpty(q) || p.Name.Contains(q))
-                .ToList();
+            var products = db.Prodocts.Where(p => string.IsNullOrEmpty(q) || p.Name.Contains(q)).ToList();
 
             return View(products);
         }
@@ -247,28 +231,21 @@ namespace Shahrvand.Controllers
         {
             var products = db.Prodocts.Where(p =>
                 (string.IsNullOrEmpty(q) || p.Name.Contains(q)) &&
-                (string.IsNullOrEmpty(producer) || p.Producer.Contains(producer))
-            ).ToList();
+                (string.IsNullOrEmpty(producer) || p.Producer.Contains(producer))).ToList();
 
             return PartialView("PartialResult", products);
         }
- 
         public ActionResult AddToFavorite(int id)
         {
             if (!User.Identity.IsAuthenticated)
                 return RedirectToAction("Login", "User");
-
             var product = db.Prodocts.Find(id);
             if (product == null)
                 return HttpNotFound();
-
             var user = db.Users.FirstOrDefault(u => u.UserName == User.Identity.Name);
             if (user == null)
                 return RedirectToAction("Login", "User");
-
-            var fav = db.Favorites
-                .FirstOrDefault(f => f.ProductID == id && f.UserID == user.UserID);
-
+            var fav = db.Favorites.FirstOrDefault(f => f.ProductID == id && f.UserID == user.UserID);
             if (fav != null)
             {
                 db.Favorites.Remove(fav);
@@ -281,15 +258,11 @@ namespace Shahrvand.Controllers
                     UserID = user.UserID
                 });
             }
-
             db.SaveChanges();
-
             return RedirectToAction("Details", "Products", new { id });
         }
-
-
+        
         //user favorite list
-
         public ActionResult FavoriteList()
         {
             if (!User.Identity.IsAuthenticated)
@@ -325,7 +298,34 @@ namespace Shahrvand.Controllers
 
             return RedirectToAction("FavoriteList");
         }
+        public ActionResult GroupManagement()
+        {
+            var products = db.Prodocts.Select(p => new ProductCategoryViewModel
+                {
+                    ProductID = p.ID, ProductName = p.Name, ImageURL = p.ImageURL, CategoryID = p.CategoryID, CategoryName = p.Category.Name
+                }).ToList();
 
+            ViewBag.Categories =db.Categories.ToList();
+
+            return View(products);
+        }
+
+        [HttpPost]
+        public JsonResult ChangeCategory(int productId,int categoryId)
+        {
+            var product = db.Prodocts.FirstOrDefault(x => x.ID == productId);
+
+            if (product == null)
+            {
+                return Json(new{ success = false });
+            }
+
+            product.CategoryID = categoryId;
+
+            db.SaveChanges();
+
+            return Json(new{success = true});
+        }
 
     }
 

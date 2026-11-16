@@ -1,44 +1,44 @@
 ﻿@model IEnumerable<Shahrvand.Models.Prodoct>
-
-
 @{
     ViewBag.Title = "جستجو";
     Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
 }
-
-<link href="~/Content/search.css" rel="stylesheet" />
-<link rel="stylesheet" href="~/Content/Product-card.css" />
-
+@section styles{
+    <link href="~/Content/searchStyle.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Content/Product-card.css" />
+}
 <div class="search-page">
-
-    <div class="search-filters">
-        <input type="text" id="txtQ"
-               placeholder="نام محصول"
-               value="@ViewBag.Q" />
-
-        <input type="text" id="txtProducer"
-               placeholder="نام تولیدکننده"
-               value="@ViewBag.Producer" />
-
-        <button id="btnSearch">جستجو</button>
+    <div class="search-hero">
+        <h1>
+            جستجوی محصولات
+        </h1>
+        <p>
+            محصول مورد نظر خود را بر اساس نام یا تولید کننده پیدا کنید
+        </p>
+        <div class="search-filters">
+            <div class="search-input-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="txtQ" placeholder="نام محصول" value="@ViewBag.Q" />
+            </div>
+            <div class="search-input-box">
+                <i class="fa-solid fa-industry"></i>
+                <input type="text" id="txtProducer" placeholder="نام تولید کننده" value="@ViewBag.Producer" />
+            </div>
+            <button id="btnSearch">
+                جستجو
+            </button>
+        </div>
     </div>
-
     <div id="searchResult">
         @Html.Partial("PartialResult", Model)
     </div>
-
-
 </div>
 
 @section Scripts{
     <script src="~/Scripts/jquery-3.3.1.min.js"></script>
-
     <script>
-
         function doSearch() {
-            $.ajax({
-                url: '/Products/SearchAjax',
-                type: 'POST',
+            $.ajax({ url: '/Products/SearchAjax', type: 'POST',
                 data: {
                     q: $("#txtQ").val(),
                     producer: $("#txtProducer").val()
@@ -48,21 +48,49 @@
                 }
             });
         }
-        
         $(document).on("click", "#btnSearch", function () {
             doSearch();
         });
-        
         $(document).on("keydown", "#txtQ, #txtProducer", function (e) {
             if (e.key === "Enter") {
                 doSearch();
             }
         });
-        
         $(document).ready(function () {
             doSearch();
         });
+        $(document).on("click", ".plus", function () {
+            var qtyElement =$(this).siblings(".Qquantity");
+            var qty =parseInt(qtyElement.text());
+            qty++;
+            qtyElement.text(qty);
+        });
+        $(document).on("click", ".minus", function () {
+            var qtyElement = $(this).siblings(".Qquantity");
+            var qty = parseInt(qtyElement.text());
+            if (qty > 1) {
+                qty--;
+            }
+            qtyElement.text(qty);
+        });
+        $(document).on("click", ".Aadd-to-cart", function () {
+            var card = $(this).closest(".Pproduct-card");
+            var productId =  card.data("productid");
+            var quantity = parseInt card.find(".Qquantity").text()
+                );
+            $.ajax({
 
+                url: '/Cart/AddToCart',
+                type: 'POST',
+                data: {
+                    productId: productId,
+                    quantity: quantity
+                },
+                success: function (res) {
+                    alert("محصول به سبد خرید اضافه شد");
+                }
+            });
+        });
     </script>
 }
 

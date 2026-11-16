@@ -1,0 +1,68 @@
+﻿@{
+    ViewBag.Title = "مرکز پشتیبانی";
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+}
+@section styles{
+    <link href="~/Content/HelpCenter.css" rel="stylesheet" />
+}
+<div class="help-page">
+    <div class="help-hero">
+        <h1>
+            چطور می‌توانیم کمکتان کنیم؟
+        </h1>
+        <p>
+            پاسخ سوالات، پیگیری سفارش، ارتباط با پشتیبانی و راهنمای خرید
+        </p>
+    </div>
+    <div class="help-grid">
+        <a href="/Home/FAQ" class="help-card">
+            <i class="fa-solid fa-circle-question"></i>
+            <h3>
+                سوالات متداول
+            </h3>
+            <p>
+                پاسخ رایج‌ترین سوالات کاربران
+            </p>
+        </a>
+        <a href="/Cart/MyOrders" class="help-card">
+            <i class="fa-solid fa-box"></i>
+            <h3>
+                پیگیری سفارش
+            </h3>
+            <p>
+                مشاهده وضعیت سفارش‌های ثبت شده
+            </p>
+        </a>
+        <a href="/Home/ContactUs" class="help-card">
+            <i class="fa-solid fa-headset"></i>
+            <h3>
+                تماس با پشتیبانی
+            </h3>
+            <p>
+                ارتباط مستقیم با کارشناسان
+            </p>
+        </a>
+        <a href="#" class="help-card">
+            <i class="fa-solid fa-rotate-left"></i>
+            <h3>
+                شرایط مرجوعی
+            </h3>
+            <p>
+                قوانین بازگشت کالا و استرداد وجه
+            </p>
+        </a>
+    </div>
+    <div class="support-banner">
+        <div>
+            <h2>
+                پشتیبانی ۲۴ ساعته
+            </h2>
+            <p>
+                در تمام روزهای هفته پاسخگوی شما هستیم
+            </p>
+        </div>
+        <a href="tel:02112345678">
+            021-12345678
+        </a>
+    </div>
+</div>

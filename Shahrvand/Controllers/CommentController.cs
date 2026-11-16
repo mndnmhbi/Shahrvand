@@ -7,9 +7,7 @@ using System.Data.Entity;
 public class CommentController : Controller
 {
     ShahrvandDBEntities db = new ShahrvandDBEntities();
-
     [Authorize(Roles = "Admin")]
-
     public ActionResult Accept(int id)
     {
         Comment commentToChange = db.Comments.Find(id);
@@ -34,7 +32,6 @@ public class CommentController : Controller
         db.SaveChanges();
 
         return RedirectToAction("Details", "Products", new { id = commentToChange.ProdoctID });
-
     }
 
     [Authorize(Roles = "Admin")]
@@ -43,39 +40,28 @@ public class CommentController : Controller
     {
         Comment commentToChange = db.Comments.Find(id);
         commentToChange.IsAccepted = true;
-
         db.Entry(commentToChange).State = EntityState.Modified;
-
         db.SaveChanges();
-
         return RedirectToAction("CommentManagement");
     }
 
     [Authorize(Roles = "Admin")]
-
     public ActionResult Reject1(int id)
     {
         Comment commentToChange = db.Comments.Find(id);
         commentToChange.IsAccepted = false;
-
         db.Entry(commentToChange).State = EntityState.Modified;
-
         db.SaveChanges();
-
         return RedirectToAction("CommentManagement");
-
     }
-
-
+    
     [Authorize(Roles = "Admin")]
     public ActionResult CommentManagement()
     {
         var commentList = db.Comments.OrderByDescending(p => p.ID);
         return View(commentList);
     }
-
-
-
+    
     [Authorize(Roles = "Admin")]
     public ActionResult Delete(int id)
     {
@@ -96,8 +82,7 @@ public class CommentController : Controller
         db.SaveChanges();
         return RedirectToAction("CommentManagement");
     }
-
-
+    
     [HttpGet]
     public ActionResult CommentEdit(int id)
     {

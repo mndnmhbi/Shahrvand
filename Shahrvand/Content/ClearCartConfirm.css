@@ -1,0 +1,38 @@
+﻿.confirm-box {
+    width: 600px;
+    margin: 80px auto;
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,.1);
+}
+
+    .confirm-box h2 {
+        color: #dc3545;
+        margin-bottom: 20px;
+    }
+
+    .confirm-box p {
+        margin-bottom: 30px;
+        font-size: 18px;
+    }
+
+.confirm-delete {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.cancel-delete {
+    background: #6c757d;
+    color: white;
+    text-decoration: none;
+    margin-top : 10px;
+    padding: 12px 25px;
+    border-radius: 10px;
+}

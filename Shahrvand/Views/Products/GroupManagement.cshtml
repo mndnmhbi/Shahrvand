@@ -1,0 +1,110 @@
+﻿@model List<Shahrvand.Models.ViewModels.ProductCategoryViewModel>
+@{
+    Layout = "~/Views/Shared/Shahrvand-layout.cshtml";
+    var categories = ViewBag.Categories as List<Shahrvand.Models.Category>;
+}
+@section styles{
+    <link href="~/Content/GroupManagement.css" rel="stylesheet" />
+}
+<div class="group-page">
+    <div class="page-header">
+        <h2>
+            مدیریت دسته بندی محصولات
+        </h2>
+        <p>
+            انتقال سریع محصولات بین دسته بندی ها
+        </p>
+    </div>
+    <div class="groups-wrapper">
+        @foreach (var category in categories)
+        {
+            <div class="group-column"  data-category="@category.ID">
+                <div class="group-header">
+                    <h3>
+                        @category.Name
+                    </h3>
+                    <span class="product-count">
+                        @Model.Count(x => x.CategoryID == category.ID)
+                        محصول
+                    </span>
+                </div>
+                <div class="group-body">
+                    @foreach (var item in Model.Where(x => x.CategoryID == category.ID))
+                    {
+                        <div class="product-card" data-product="@item.ProductID">
+                            <img src="@Url.Content(item.ImageURL)" />
+                            <div class="product-info">
+                                <strong>
+                                    @item.ProductName
+                                </strong>
+                                <select class="category-select">
+                                    @foreach (var c in categories)
+                                    {
+                                        <option value="@c.ID"@(c.ID == item.CategoryID ? "selected" : null)>
+                                            @c.Name
+                                        </option>
+                                    }
+                                </select>
+                                <button class="move-btn">
+                                    انتقال محصول
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section scripts{
+
+    <script>
+
+        $(".move-btn").click(function () {
+
+            var card = $(this).closest(".product-card");
+
+            var select = card.find(".category-select");
+
+            var newCategoryId =  select.val();
+
+            var productId = card.data("product");
+
+            $.ajax({
+
+                url: '/Products/ChangeCategory',
+
+                type: 'POST',
+
+                data: {
+
+                    productId: productId,
+
+                    categoryId: newCategoryId
+
+                },
+
+                success: function (res) {
+
+                    if (res.success) {
+                        var targetColumn = $(".group-column[data-category='" +  newCategoryId + "'] .group-body");
+
+                        card.fadeOut(200, function () {
+
+                            card.appendTo(targetColumn);
+
+                            card.fadeIn(200);
+
+                        });
+
+                    }
+                }
+
+            });
+
+        });
+
+    </script>
+
+}

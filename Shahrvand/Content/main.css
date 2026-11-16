@@ -152,6 +152,7 @@
     align-items: center;
     justify-content: center;
     transition: transform .6s cubic-bezier(.2,.9,.2,1);
+    text-decoration:none;
 }
 
     /* rotate on hover (360deg) */
@@ -254,3 +255,21 @@
         transform: translateX(-50%) translateY(0);
     }
 
+
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(75, 255, 77, 0.45);
+    border-radius: 20px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #bdbdbd;
+    }
